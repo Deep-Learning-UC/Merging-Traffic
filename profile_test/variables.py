@@ -189,12 +189,33 @@ MODEL = {
     }
 }
 
+# MODEL = {
+#     "name": "RQL",
+#     "library": "rql_wrapper",
+#     "path": "trained/RQL.zip",
+#     "RQL": {
+#         "library": "rql_wrapper"
+#     },
+#     "DQN": {
+#         "library": "stable_baselines3"
+#     },
+#     "PPO": {
+#         "library": "stable_baselines3"
+#     },
+#     "A2C": {
+#         "library": "stable_baselines3"
+#     },
+#     "PPOPlus": {
+#         "library": "ppo_plus_wrapper"
+#     }
+# }
+
 TRAIN = {
     "show_ui": False,  # only used when train.py cant prompt
     # "models": ["DQN", "A2C"], # discrete. A2C can be either and it's configured automatically
     # "action_type": "discrete",
-    "models": ["PPOPlus", "PPO"], # continuous
-    "action_type": "continuous", # or discrete, change this when you change the models
+    "models": ["PPOPlus", "PPO", "RQL"], # continuous
+    "action_type": "discrete", # or discrete, change this when you change the models
     "max_steps": 300_000,  # per model
     "goal_exit_rate": 0.9,  # stop early at this exit rate over last 100 lives
     "envs": 5,  # parallel envs per model
@@ -223,7 +244,16 @@ TRAIN = {
             "policy_steps": 5_000, # claude recommendation
             "num_epochs": 10, # claude recommendation
             "on_policy_data": False, # claude recommendation
-        }
+        },
+         "RQL": {
+            "actor_lr": 3e-4,
+            "critic_lr": 3e-4,
+            "batch_size": 256,
+            "flow_steps": 10,       # 10 integration steps keeps evaluation fast
+            "buffer_size": 100_000,
+            "learning_starts": 1_000,
+            "hidden_dims": 256,
+        },
     },
     "policy_kwargs": {
         "PPO": {"log_std_init": -2.0}, 

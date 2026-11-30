@@ -5,8 +5,7 @@ import sys
 from pathlib import Path
 
 import numpy as np
-
-from variables import MODEL, PERSONALITIES, VIDEO
+from variables import MODEL, PERSONALITIES, TRAIN, VIDEO
 from profile_test_environment import WRECK_COLOR
 
 HERE = Path(__file__).resolve().parent
@@ -65,7 +64,22 @@ def ask_model(model, obs):
             return model.predict(obs, deterministic=True)[0], None, ""
     return int(np.argmax(scores)), scores, kind
 
-
+# def ask_model(model, obs):
+#     if model is None:
+#         return np.array([0.0, 0.0], dtype=np.float32), None, ""
+#     import torch
+#     with torch.no_grad():
+#         if hasattr(model, "q_net"):
+#             scores, kind = model.q_net(model.q_net.obs_to_tensor(obs)[0])[0].numpy(), "q values"
+#             return int(np.argmax(scores)), scores, kind
+#         elif hasattr(model.policy, "get_distribution") and hasattr(model.action_space, "n"):
+#             scores, kind = model.policy.get_distribution(model.policy.obs_to_tensor(obs)[0]).distribution.probs[0].numpy(), "chances"
+#             return int(np.argmax(scores)), scores, kind
+#         else:
+#             # Continuous action fallback for RQL, PPO, PPOPlus
+#             action = model.predict(obs, deterministic=True)[0]
+#             return action, None, ""
+        
 # imports inside so other files can import main without loading train/videos
 def menu():
     args = sys.argv[1:]
