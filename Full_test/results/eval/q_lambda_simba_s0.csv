@@ -1,0 +1,2 @@
+model,simba,seed,episodes,made exit,crashed,off road,spun out,missed exit,timed out,avg_reward,avg_seconds_to_exit
+q-lambda,on,0,50,72.0,28.0,0.0,0.0,0.0,0.0,8.862,31.3

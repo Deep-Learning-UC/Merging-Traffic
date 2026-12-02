@@ -99,16 +99,23 @@ class EpisodeLog(gym.Wrapper):
     Also prints a progress line every 5% of the total steps (shows up in results/logs/) with the
     speed so far and the time left for the whole run."""
 
-    def __init__(self, env, path, total_steps):
+    def __init__(self, env, path, total_steps, resume=None):
+        """resume: the "log" part of an RQL checkpoint. keeps the CSV rows up to that step and appends"""
         super().__init__(env)
         path.parent.mkdir(parents=True, exist_ok=True)
+        header = ["step", "episode", "reward", "length", "outcome", "wall_seconds"]
+        kept = []
+        if resume and path.exists():
+            with open(path, newline="") as f:
+                kept = [r for r in csv.reader(f) if r and r[0] != "step" and int(r[0]) <= resume["steps"]]
         self.file = open(path, "w", newline="")
         self.writer = csv.writer(self.file)
-        self.writer.writerow(["step", "episode", "reward", "length", "outcome", "wall_seconds"])
-        self.steps = self.episodes = 0
-        self.start = time.time()
+        self.writer.writerows([header] + kept)
+        self.file.flush()
+        self.steps, self.episodes = (resume["steps"], resume["episodes"]) if resume else (0, 0)
+        self.start = time.time() - (resume["wall"] if resume else 0.0)
         self.total, self.every = total_steps, max(1, total_steps // 20)
-        self.recent = deque(maxlen=100)  # outcomes of the last 100 episodes
+        self.recent = deque((r[4] for r in kept), maxlen=100)  # outcomes of the last 100 episodes
 
     def progress(self):
         hours = (time.time() - self.start) / 3600
@@ -140,10 +147,93 @@ class EpisodeLog(gym.Wrapper):
         return obs, reward, terminated, truncated, info
 
 
+# ------------------------------------------------------------------ RQL checkpoints (resume after a crash)
+CHECKPOINT_EVERY = int(os.environ.get("RQL_CHECKPOINT_EVERY", 15_000))  # ~10 min of RQL. the others finish in one go
+
+
+def checkpoint_path(model, use_simba, seed):
+    return TRAINED / (run_name(model, use_simba, seed) + ".ckpt.pt")
+
+
+def save_rql_checkpoint(agent, log, path):
+    """Everything RQL.learn() needs to carry on: networks, optimizers, replay buffer, step count,
+    SimBa obs stats, random states, and the EpisodeLog counters. Written to a temp file first so a
+    crash during the save can't leave a broken checkpoint."""
+    import random
+    import torch
+    buf, n = agent.replay_buffer, agent.replay_buffer.size
+    rms = getattr(agent, "obs_rms", None)  # RQL_SimBa only, the VecNormalize stats
+    state = {
+        "num_timesteps": agent.num_timesteps,
+        "nets": {k: getattr(agent, k).state_dict() for k in ("actor", "critic", "target_critic",
+                                                              "actor_optim", "critic_optim")},
+        "buffer": {"ptr": buf.ptr, "size": n, **{k: getattr(buf, k)[:n].copy() for k in
+                                                  ("states", "actions", "rewards", "next_states", "dones")}},
+        "obs_rms": (rms.mean, rms.var, rms.count) if rms is not None else None,
+        "log": {"steps": log.steps, "episodes": log.episodes, "wall": time.time() - log.start},
+        "rng": {"torch": torch.get_rng_state(), "numpy": np.random.get_state(), "random": random.getstate(),
+                "cuda": torch.cuda.get_rng_state_all() if torch.cuda.is_available() else None},
+    }
+    tmp = path.with_name(path.name + ".tmp")
+    torch.save(state, tmp)
+    os.replace(tmp, path)
+    print(f"checkpoint at step {agent.num_timesteps:,} -> {path.name}", flush=True)
+
+
+def load_rql_checkpoint(agent, state):
+    import random
+    import torch
+    for k, sd in state["nets"].items():
+        getattr(agent, k).load_state_dict(sd)
+    buf, b = agent.replay_buffer, state["buffer"]
+    for k in ("states", "actions", "rewards", "next_states", "dones"):
+        getattr(buf, k)[:b["size"]] = b[k]
+    buf.ptr, buf.size = b["ptr"], b["size"]
+    if state["obs_rms"] is not None:  # same object as the VecNormalize env's stats, so set it in place
+        agent.obs_rms.mean, agent.obs_rms.var, agent.obs_rms.count = state["obs_rms"]
+    agent.num_timesteps = state["num_timesteps"]
+    rng = state["rng"]
+    torch.set_rng_state(rng["torch"]), np.random.set_state(rng["numpy"]), random.setstate(rng["random"])
+    if rng["cuda"] is not None and torch.cuda.is_available():
+        torch.cuda.set_rng_state_all(rng["cuda"])
+
+
+class RQLCheckpoint:
+    """Just enough of an SB3 callback for RQL.learn(): saves a checkpoint every CHECKPOINT_EVERY steps."""
+
+    def __init__(self, path, log):
+        self.path, self.log = path, log
+
+    def init_callback(self, model):
+        self.model = model
+
+    def on_training_start(self, *_):
+        pass
+
+    def update_locals(self, *_):
+        pass
+
+    def on_step(self):
+        if self.model.num_timesteps % CHECKPOINT_EVERY == 0:
+            save_rql_checkpoint(self.model, self.log, self.path)
+        return True
+
+    def on_training_end(self):
+        pass
+
+
 def train(model, use_simba, seed, steps):
     cls, path = model_class(model, use_simba), model_path(model, use_simba, seed)
     TRAINED.mkdir(parents=True, exist_ok=True)
-    make = lambda: EpisodeLog(new_env(model), RESULTS / "train" / (run_name(model, use_simba, seed) + ".csv"), steps)
+    ckpt = checkpoint_path(model, use_simba, seed)
+    resume = None
+    if model == "rql" and ckpt.exists():
+        import torch
+        resume = torch.load(ckpt, map_location="cpu", weights_only=False)
+        print(f"resuming {path.stem} from checkpoint at step {resume['num_timesteps']:,}", flush=True)
+    logs = []  # the EpisodeLog, so the RQL checkpoint can save its counters
+    make = lambda: logs.append(EpisodeLog(new_env(model), RESULTS / "train" / (run_name(model, use_simba, seed) + ".csv"),
+                                          steps, resume["log"] if resume else None)) or logs[-1]
     print(f"training {path.stem} for {steps:,} steps", flush=True)
 
     if model == "q-lambda":  # not an SB3-style class, so it gets the plain loop from q_lambda_agent.py
@@ -162,7 +252,7 @@ def train(model, use_simba, seed, steps):
             obs = env.reset()[0] if terminated or truncated else next_obs
     else:
         env = VecMonitor(DummyVecEnv([make]), info_keywords=("outcome",))
-        env.seed(seed)
+        env.seed(seed + (resume["num_timesteps"] if resume else 0))  # resumed runs get new roads, not a replay
         if model == "ppo":
             policy_kwargs = {"net_arch": [256, 256], **v.TRAIN["policy_kwargs"]["PPO"]}
             # cpu: SB3's PPO with a small MLP is slower on GPU (RQL / Q(lambda) use the GPU if there is one)
@@ -173,8 +263,14 @@ def train(model, use_simba, seed, steps):
             if model == "ppo-plus":
                 settings["total_steps"] = steps  # PPO+ reads its length from here, not from learn()
             agent = cls(None, env, gamma=v.TRAIN["gamma"], seed=seed, **settings)
-        agent.learn(steps)
+        if model == "rql":
+            if resume:
+                load_rql_checkpoint(agent, resume)
+            agent.learn(steps, callback=RQLCheckpoint(ckpt, logs[-1]))
+        else:
+            agent.learn(steps)
     agent.save(path)
+    ckpt.unlink(missing_ok=True)  # finished, the checkpoint isn't needed any more
     print(f"saved {path}", flush=True)
 
 

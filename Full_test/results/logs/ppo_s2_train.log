@@ -1,0 +1,22 @@
+training ppo_s2 for 300,000 steps
+step 15,000 / 300,000 (5%), 193,182 steps/h, 0.08 h elapsed, ~1.48 h left, made exit 12% of last 100 episodes
+step 30,000 / 300,000 (10%), 192,263 steps/h, 0.16 h elapsed, ~1.40 h left, made exit 18% of last 100 episodes
+step 45,000 / 300,000 (15%), 192,316 steps/h, 0.23 h elapsed, ~1.33 h left, made exit 20% of last 100 episodes
+step 60,000 / 300,000 (20%), 190,123 steps/h, 0.32 h elapsed, ~1.26 h left, made exit 22% of last 100 episodes
+step 75,000 / 300,000 (25%), 189,822 steps/h, 0.40 h elapsed, ~1.19 h left, made exit 24% of last 100 episodes
+step 90,000 / 300,000 (30%), 190,182 steps/h, 0.47 h elapsed, ~1.10 h left, made exit 18% of last 100 episodes
+step 105,000 / 300,000 (35%), 190,376 steps/h, 0.55 h elapsed, ~1.02 h left, made exit 23% of last 100 episodes
+step 120,000 / 300,000 (40%), 190,971 steps/h, 0.63 h elapsed, ~0.94 h left, made exit 20% of last 100 episodes
+step 135,000 / 300,000 (45%), 190,249 steps/h, 0.71 h elapsed, ~0.87 h left, made exit 21% of last 100 episodes
+step 150,000 / 300,000 (50%), 190,451 steps/h, 0.79 h elapsed, ~0.79 h left, made exit 24% of last 100 episodes
+step 165,000 / 300,000 (55%), 190,788 steps/h, 0.86 h elapsed, ~0.71 h left, made exit 29% of last 100 episodes
+step 180,000 / 300,000 (60%), 191,503 steps/h, 0.94 h elapsed, ~0.63 h left, made exit 22% of last 100 episodes
+step 195,000 / 300,000 (65%), 192,537 steps/h, 1.01 h elapsed, ~0.55 h left, made exit 24% of last 100 episodes
+step 210,000 / 300,000 (70%), 193,852 steps/h, 1.08 h elapsed, ~0.46 h left, made exit 32% of last 100 episodes
+step 225,000 / 300,000 (75%), 195,528 steps/h, 1.15 h elapsed, ~0.38 h left, made exit 23% of last 100 episodes
+step 240,000 / 300,000 (80%), 196,287 steps/h, 1.22 h elapsed, ~0.31 h left, made exit 27% of last 100 episodes
+step 255,000 / 300,000 (85%), 199,329 steps/h, 1.28 h elapsed, ~0.23 h left, made exit 23% of last 100 episodes
+step 270,000 / 300,000 (90%), 202,614 steps/h, 1.33 h elapsed, ~0.15 h left, made exit 26% of last 100 episodes
+step 285,000 / 300,000 (95%), 205,668 steps/h, 1.39 h elapsed, ~0.07 h left, made exit 22% of last 100 episodes
+step 300,000 / 300,000 (100%), 208,398 steps/h, 1.44 h elapsed, ~0.00 h left, made exit 32% of last 100 episodes
+saved /home/abhi/Projects/Deep-Learning-Merge-Traffic/Merging-Traffic/Full_test/trained/ppo_s2.zip

@@ -1,0 +1,22 @@
+training q_lambda_s0 for 300,000 steps
+step 15,000 / 300,000 (5%), 103,271 steps/h, 0.15 h elapsed, ~2.76 h left, made exit 1% of last 100 episodes
+step 30,000 / 300,000 (10%), 100,760 steps/h, 0.30 h elapsed, ~2.68 h left, made exit 2% of last 100 episodes
+step 45,000 / 300,000 (15%), 99,473 steps/h, 0.45 h elapsed, ~2.56 h left, made exit 1% of last 100 episodes
+step 60,000 / 300,000 (20%), 98,806 steps/h, 0.61 h elapsed, ~2.43 h left, made exit 11% of last 100 episodes
+step 75,000 / 300,000 (25%), 98,162 steps/h, 0.76 h elapsed, ~2.29 h left, made exit 10% of last 100 episodes
+step 90,000 / 300,000 (30%), 97,588 steps/h, 0.92 h elapsed, ~2.15 h left, made exit 15% of last 100 episodes
+step 105,000 / 300,000 (35%), 97,101 steps/h, 1.08 h elapsed, ~2.01 h left, made exit 25% of last 100 episodes
+step 120,000 / 300,000 (40%), 96,687 steps/h, 1.24 h elapsed, ~1.86 h left, made exit 37% of last 100 episodes
+step 135,000 / 300,000 (45%), 96,250 steps/h, 1.40 h elapsed, ~1.71 h left, made exit 46% of last 100 episodes
+step 150,000 / 300,000 (50%), 95,788 steps/h, 1.57 h elapsed, ~1.57 h left, made exit 41% of last 100 episodes
+step 165,000 / 300,000 (55%), 95,454 steps/h, 1.73 h elapsed, ~1.41 h left, made exit 50% of last 100 episodes
+step 180,000 / 300,000 (60%), 95,039 steps/h, 1.89 h elapsed, ~1.26 h left, made exit 54% of last 100 episodes
+step 195,000 / 300,000 (65%), 94,724 steps/h, 2.06 h elapsed, ~1.11 h left, made exit 68% of last 100 episodes
+step 210,000 / 300,000 (70%), 94,375 steps/h, 2.23 h elapsed, ~0.95 h left, made exit 81% of last 100 episodes
+step 225,000 / 300,000 (75%), 94,020 steps/h, 2.39 h elapsed, ~0.80 h left, made exit 75% of last 100 episodes
+step 240,000 / 300,000 (80%), 93,698 steps/h, 2.56 h elapsed, ~0.64 h left, made exit 69% of last 100 episodes
+step 255,000 / 300,000 (85%), 93,395 steps/h, 2.73 h elapsed, ~0.48 h left, made exit 79% of last 100 episodes
+step 270,000 / 300,000 (90%), 93,158 steps/h, 2.90 h elapsed, ~0.32 h left, made exit 78% of last 100 episodes
+step 285,000 / 300,000 (95%), 92,979 steps/h, 3.07 h elapsed, ~0.16 h left, made exit 85% of last 100 episodes
+step 300,000 / 300,000 (100%), 92,792 steps/h, 3.23 h elapsed, ~0.00 h left, made exit 67% of last 100 episodes
+saved /home/abhi/Projects/Deep-Learning-Merge-Traffic/Merging-Traffic/Full_test/trained/q_lambda_s0.pth

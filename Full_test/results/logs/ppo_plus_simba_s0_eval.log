@@ -1,0 +1,2 @@
+An NVIDIA GPU may be present on this machine, but a CUDA-enabled jaxlib is not installed. Falling back to cpu.
+ppo_plus_simba_s0: crashed 34.0%, missed exit 66.0%, avg reward -1.455

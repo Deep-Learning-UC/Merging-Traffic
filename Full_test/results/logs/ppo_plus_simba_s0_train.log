@@ -1,0 +1,265 @@
+An NVIDIA GPU may be present on this machine, but a CUDA-enabled jaxlib is not installed. Falling back to cpu.
+training ppo_plus_simba_s0 for 300,000 steps
+  0%|          | 0/300000 [00:00<?, ?it/s]  2%|▏         | 5000/300000 [01:12<1:11:45, 68.51it/s]  2%|▏         | 5000/300000 [01:30<1:11:45, 68.51it/s]METRICS: {'training/actor_loss': Array(-0.83793193, dtype=float32), 'training/approx_kl': Array(0.22255234, dtype=float32), 'training/entropy': Array(1.1665689, dtype=float32), 'training/temp_loss': Array(2.043126, dtype=float32), 'training/temperature': Array(0.9430239, dtype=float32), 'training/undisc_return': np.float32(-12.914361)} step: 5000
+
+METRICS: {'exploration/disc_return': np.float32(-12.715868)} step: 5000
+
+  3%|▎         | 10000/300000 [03:12<1:37:00, 49.83it/s]METRICS: {'training/actor_loss': Array(-0.66348475, dtype=float32), 'training/approx_kl': Array(0.12705417, dtype=float32), 'training/entropy': Array(1.18342, dtype=float32), 'training/temp_loss': Array(1.9473423, dtype=float32), 'training/temperature': Array(0.8918771, dtype=float32), 'training/undisc_return': np.float32(-13.16037)} step: 10000
+
+METRICS: {'exploration/disc_return': np.float32(-12.719435)} step: 10000
+
+  3%|▎         | 10000/300000 [03:30<1:37:00, 49.83it/s]step 15,000 / 300,000 (5%), 187,160 steps/h, 0.08 h elapsed, ~1.52 h left, made exit 0% of last 100 episodes
+  5%|▌         | 15000/300000 [04:45<1:31:59, 51.64it/s]  5%|▌         | 15000/300000 [05:00<1:31:59, 51.64it/s]METRICS: {'training/actor_loss': Array(-0.7574275, dtype=float32), 'training/approx_kl': Array(0.09394512, dtype=float32), 'training/entropy': Array(1.0143305, dtype=float32), 'training/temp_loss': Array(1.7026392, dtype=float32), 'training/temperature': Array(0.8452631, dtype=float32), 'training/undisc_return': np.float32(-14.549446)} step: 15000
+
+METRICS: {'exploration/disc_return': np.float32(-13.4462595)} step: 15000
+
+  7%|▋         | 20000/300000 [06:21<1:30:15, 51.70it/s]METRICS: {'training/actor_loss': Array(-0.6401408, dtype=float32), 'training/approx_kl': Array(0.09751446, dtype=float32), 'training/entropy': Array(0.90308654, dtype=float32), 'training/temp_loss': Array(1.5277171, dtype=float32), 'training/temperature': Array(0.80275756, dtype=float32), 'training/undisc_return': np.float32(-17.312782)} step: 20000
+
+METRICS: {'exploration/disc_return': np.float32(-14.953312)} step: 20000
+
+  7%|▋         | 20000/300000 [06:40<1:30:15, 51.70it/s]  8%|▊         | 25000/300000 [07:55<1:27:43, 52.25it/s]  8%|▊         | 25000/300000 [08:10<1:27:43, 52.25it/s]METRICS: {'training/actor_loss': Array(-0.37465134, dtype=float32), 'training/approx_kl': Array(0.08452705, dtype=float32), 'training/entropy': Array(0.8136722, dtype=float32), 'training/temp_loss': Array(1.3842473, dtype=float32), 'training/temperature': Array(0.7632291, dtype=float32), 'training/undisc_return': np.float32(-20.130861)} step: 25000
+
+METRICS: {'exploration/disc_return': np.float32(-16.365932)} step: 25000
+
+step 30,000 / 300,000 (10%), 186,623 steps/h, 0.16 h elapsed, ~1.45 h left, made exit 0% of last 100 episodes
+ 10%|█         | 30000/300000 [09:35<1:27:22, 51.51it/s] 10%|█         | 30000/300000 [09:50<1:27:22, 51.51it/s]METRICS: {'training/actor_loss': Array(-0.41559747, dtype=float32), 'training/approx_kl': Array(0.12647468, dtype=float32), 'training/entropy': Array(0.819926, dtype=float32), 'training/temp_loss': Array(1.3229897, dtype=float32), 'training/temperature': Array(0.72694695, dtype=float32), 'training/undisc_return': np.float32(-20.26777)} step: 30000
+
+METRICS: {'exploration/disc_return': np.float32(-15.885614)} step: 30000
+
+ 12%|█▏        | 35000/300000 [11:19<1:27:40, 50.37it/s] 12%|█▏        | 35000/300000 [11:30<1:27:40, 50.37it/s]METRICS: {'training/actor_loss': Array(-0.6251725, dtype=float32), 'training/approx_kl': Array(0.09611119, dtype=float32), 'training/entropy': Array(0.63190776, dtype=float32), 'training/temp_loss': Array(1.1337165, dtype=float32), 'training/temperature': Array(0.6947185, dtype=float32), 'training/undisc_return': np.float32(-16.465761)} step: 35000
+
+METRICS: {'exploration/disc_return': np.float32(-13.511838)} step: 35000
+
+ 13%|█▎        | 40000/300000 [13:05<1:28:02, 49.22it/s] 13%|█▎        | 40000/300000 [13:20<1:28:02, 49.22it/s]METRICS: {'training/actor_loss': Array(-0.13982573, dtype=float32), 'training/approx_kl': Array(0.14022504, dtype=float32), 'training/entropy': Array(0.7784353, dtype=float32), 'training/temp_loss': Array(1.1817856, dtype=float32), 'training/temperature': Array(0.66450864, dtype=float32), 'training/undisc_return': np.float32(-18.333433)} step: 40000
+
+METRICS: {'exploration/disc_return': np.float32(-14.14201)} step: 40000
+
+step 45,000 / 300,000 (15%), 179,956 steps/h, 0.25 h elapsed, ~1.42 h left, made exit 0% of last 100 episodes
+ 15%|█▌        | 45000/300000 [14:56<1:28:53, 47.81it/s] 15%|█▌        | 45000/300000 [15:10<1:28:53, 47.81it/s]METRICS: {'training/actor_loss': Array(-0.39872512, dtype=float32), 'training/approx_kl': Array(0.09126426, dtype=float32), 'training/entropy': Array(0.52028173, dtype=float32), 'training/temp_loss': Array(0.9675071, dtype=float32), 'training/temperature': Array(0.63639987, dtype=float32), 'training/undisc_return': np.float32(-13.731456)} step: 45000
+
+METRICS: {'exploration/disc_return': np.float32(-11.145659)} step: 45000
+
+ 17%|█▋        | 50000/300000 [17:01<1:32:17, 45.15it/s] 17%|█▋        | 50000/300000 [17:20<1:32:17, 45.15it/s]METRICS: {'training/actor_loss': Array(-0.2494226, dtype=float32), 'training/approx_kl': Array(0.09502834, dtype=float32), 'training/entropy': Array(0.5091279, dtype=float32), 'training/temp_loss': Array(0.92065006, dtype=float32), 'training/temperature': Array(0.6100544, dtype=float32), 'training/undisc_return': np.float32(-11.88566)} step: 50000
+
+METRICS: {'exploration/disc_return': np.float32(-9.68263)} step: 50000
+
+ 18%|█▊        | 55000/300000 [19:00<1:32:25, 44.18it/s] 18%|█▊        | 55000/300000 [19:10<1:32:25, 44.18it/s]METRICS: {'training/actor_loss': Array(-0.31040823, dtype=float32), 'training/approx_kl': Array(0.11214365, dtype=float32), 'training/entropy': Array(0.4011184, dtype=float32), 'training/temp_loss': Array(0.8207242, dtype=float32), 'training/temperature': Array(0.58576363, dtype=float32), 'training/undisc_return': np.float32(-8.821353)} step: 55000
+
+METRICS: {'exploration/disc_return': np.float32(-7.251045)} step: 55000
+
+step 60,000 / 300,000 (20%), 171,379 steps/h, 0.35 h elapsed, ~1.40 h left, made exit 0% of last 100 episodes
+ 20%|██        | 60000/300000 [20:56<1:31:27, 43.74it/s] 20%|██        | 60000/300000 [21:10<1:31:27, 43.74it/s]METRICS: {'training/actor_loss': Array(-0.4044299, dtype=float32), 'training/approx_kl': Array(0.12552312, dtype=float32), 'training/entropy': Array(0.50666416, dtype=float32), 'training/temp_loss': Array(0.8461001, dtype=float32), 'training/temperature': Array(0.5615718, dtype=float32), 'training/undisc_return': np.float32(-8.927052)} step: 60000
+
+METRICS: {'exploration/disc_return': np.float32(-7.4428396)} step: 60000
+
+ 22%|██▏       | 65000/300000 [22:55<1:30:26, 43.31it/s] 22%|██▏       | 65000/300000 [23:10<1:30:26, 43.31it/s]METRICS: {'training/actor_loss': Array(-0.24004368, dtype=float32), 'training/approx_kl': Array(0.15576312, dtype=float32), 'training/entropy': Array(0.40487295, dtype=float32), 'training/temp_loss': Array(0.75723827, dtype=float32), 'training/temperature': Array(0.5390084, dtype=float32), 'training/undisc_return': np.float32(-7.3216066)} step: 65000
+
+METRICS: {'exploration/disc_return': np.float32(-6.096458)} step: 65000
+
+ 23%|██▎       | 70000/300000 [24:57<1:30:01, 42.58it/s] 23%|██▎       | 70000/300000 [25:10<1:30:01, 42.58it/s]METRICS: {'training/actor_loss': Array(-0.18785906, dtype=float32), 'training/approx_kl': Array(0.07711822, dtype=float32), 'training/entropy': Array(0.34589845, dtype=float32), 'training/temp_loss': Array(0.69593346, dtype=float32), 'training/temperature': Array(0.51707727, dtype=float32), 'training/undisc_return': np.float32(-8.004557)} step: 70000
+
+METRICS: {'exploration/disc_return': np.float32(-6.9306993)} step: 70000
+
+step 75,000 / 300,000 (25%), 166,316 steps/h, 0.45 h elapsed, ~1.35 h left, made exit 0% of last 100 episodes
+ 25%|██▌       | 75000/300000 [27:00<1:29:19, 41.98it/s] 25%|██▌       | 75000/300000 [27:10<1:29:19, 41.98it/s]METRICS: {'training/actor_loss': Array(-0.29324043, dtype=float32), 'training/approx_kl': Array(0.137718, dtype=float32), 'training/entropy': Array(0.26695296, dtype=float32), 'training/temp_loss': Array(0.6288984, dtype=float32), 'training/temperature': Array(0.49638653, dtype=float32), 'training/undisc_return': np.float32(-7.4837465)} step: 75000
+
+METRICS: {'exploration/disc_return': np.float32(-6.51418)} step: 75000
+
+ 27%|██▋       | 80000/300000 [28:56<1:26:50, 42.23it/s] 27%|██▋       | 80000/300000 [29:10<1:26:50, 42.23it/s]METRICS: {'training/actor_loss': Array(-0.09804152, dtype=float32), 'training/approx_kl': Array(0.10022774, dtype=float32), 'training/entropy': Array(0.40173876, dtype=float32), 'training/temp_loss': Array(0.6673592, dtype=float32), 'training/temperature': Array(0.47609383, dtype=float32), 'training/undisc_return': np.float32(-8.1005945)} step: 80000
+
+METRICS: {'exploration/disc_return': np.float32(-6.9695582)} step: 80000
+
+ 28%|██▊       | 85000/300000 [30:51<1:24:02, 42.64it/s] 28%|██▊       | 85000/300000 [31:10<1:24:02, 42.64it/s]METRICS: {'training/actor_loss': Array(-0.3937034, dtype=float32), 'training/approx_kl': Array(0.13092633, dtype=float32), 'training/entropy': Array(0.33009195, dtype=float32), 'training/temp_loss': Array(0.6068758, dtype=float32), 'training/temperature': Array(0.45626602, dtype=float32), 'training/undisc_return': np.float32(-7.9524546)} step: 85000
+
+METRICS: {'exploration/disc_return': np.float32(-6.7258224)} step: 85000
+
+step 90,000 / 300,000 (30%), 164,591 steps/h, 0.55 h elapsed, ~1.28 h left, made exit 0% of last 100 episodes
+ 30%|███       | 90000/300000 [32:45<1:21:20, 43.03it/s] 30%|███       | 90000/300000 [33:00<1:21:20, 43.03it/s]METRICS: {'training/actor_loss': Array(-0.18724464, dtype=float32), 'training/approx_kl': Array(0.13038144, dtype=float32), 'training/entropy': Array(0.4297139, dtype=float32), 'training/temp_loss': Array(0.6255185, dtype=float32), 'training/temperature': Array(0.43751305, dtype=float32), 'training/undisc_return': np.float32(-6.268843)} step: 90000
+
+METRICS: {'exploration/disc_return': np.float32(-5.385756)} step: 90000
+
+ 32%|███▏      | 95000/300000 [34:44<1:19:58, 42.72it/s] 32%|███▏      | 95000/300000 [35:00<1:19:58, 42.72it/s]METRICS: {'training/actor_loss': Array(-0.19311991, dtype=float32), 'training/approx_kl': Array(0.15131813, dtype=float32), 'training/entropy': Array(0.24085641, dtype=float32), 'training/temp_loss': Array(0.5206249, dtype=float32), 'training/temperature': Array(0.41956902, dtype=float32), 'training/undisc_return': np.float32(-7.0825906)} step: 95000
+
+METRICS: {'exploration/disc_return': np.float32(-5.977555)} step: 95000
+
+ 33%|███▎      | 100000/300000 [36:43<1:18:26, 42.49it/s] 33%|███▎      | 100000/300000 [37:00<1:18:26, 42.49it/s]METRICS: {'training/actor_loss': Array(-0.10622839, dtype=float32), 'training/approx_kl': Array(0.11738678, dtype=float32), 'training/entropy': Array(0.3192351, dtype=float32), 'training/temp_loss': Array(0.53080326, dtype=float32), 'training/temperature': Array(0.40235683, dtype=float32), 'training/undisc_return': np.float32(-7.9567065)} step: 100000
+
+METRICS: {'exploration/disc_return': np.float32(-6.85584)} step: 100000
+
+step 105,000 / 300,000 (35%), 162,918 steps/h, 0.64 h elapsed, ~1.20 h left, made exit 0% of last 100 episodes
+ 35%|███▌      | 105000/300000 [38:36<1:15:40, 42.94it/s] 35%|███▌      | 105000/300000 [38:50<1:15:40, 42.94it/s]METRICS: {'training/actor_loss': Array(-0.18675888, dtype=float32), 'training/approx_kl': Array(0.22184774, dtype=float32), 'training/entropy': Array(0.3733053, dtype=float32), 'training/temp_loss': Array(0.53064245, dtype=float32), 'training/temperature': Array(0.38639802, dtype=float32), 'training/undisc_return': np.float32(-5.592475)} step: 105000
+
+METRICS: {'exploration/disc_return': np.float32(-4.908686)} step: 105000
+
+ 37%|███▋      | 110000/300000 [40:32<1:13:40, 42.98it/s] 37%|███▋      | 110000/300000 [40:50<1:13:40, 42.98it/s]METRICS: {'training/actor_loss': Array(-0.04108282, dtype=float32), 'training/approx_kl': Array(0.16919988, dtype=float32), 'training/entropy': Array(0.25502658, dtype=float32), 'training/temp_loss': Array(0.46529445, dtype=float32), 'training/temperature': Array(0.3707447, dtype=float32), 'training/undisc_return': np.float32(-6.727788)} step: 110000
+
+METRICS: {'exploration/disc_return': np.float32(-5.6992836)} step: 110000
+
+ 38%|███▊      | 115000/300000 [42:27<1:11:22, 43.20it/s] 38%|███▊      | 115000/300000 [42:40<1:11:22, 43.20it/s]METRICS: {'training/actor_loss': Array(-0.13060027, dtype=float32), 'training/approx_kl': Array(0.11348613, dtype=float32), 'training/entropy': Array(0.12359644, dtype=float32), 'training/temp_loss': Array(0.39989504, dtype=float32), 'training/temperature': Array(0.3559063, dtype=float32), 'training/undisc_return': np.float32(-6.3220596)} step: 115000
+
+METRICS: {'exploration/disc_return': np.float32(-5.4848347)} step: 115000
+
+step 120,000 / 300,000 (40%), 162,101 steps/h, 0.74 h elapsed, ~1.11 h left, made exit 0% of last 100 episodes
+ 40%|████      | 120000/300000 [44:21<1:09:11, 43.36it/s] 40%|████      | 120000/300000 [44:40<1:09:11, 43.36it/s]METRICS: {'training/actor_loss': Array(-0.09149724, dtype=float32), 'training/approx_kl': Array(0.1912752, dtype=float32), 'training/entropy': Array(0.41206676, dtype=float32), 'training/temp_loss': Array(0.48201042, dtype=float32), 'training/temperature': Array(0.34135103, dtype=float32), 'training/undisc_return': np.float32(-6.3098497)} step: 120000
+
+METRICS: {'exploration/disc_return': np.float32(-5.382862)} step: 120000
+
+ 42%|████▏     | 125000/300000 [46:24<1:08:40, 42.47it/s] 42%|████▏     | 125000/300000 [46:40<1:08:40, 42.47it/s]METRICS: {'training/actor_loss': Array(-0.21120897, dtype=float32), 'training/approx_kl': Array(0.12550686, dtype=float32), 'training/entropy': Array(0.24447069, dtype=float32), 'training/temp_loss': Array(0.4076513, dtype=float32), 'training/temperature': Array(0.32757002, dtype=float32), 'training/undisc_return': np.float32(-5.0985603)} step: 125000
+
+METRICS: {'exploration/disc_return': np.float32(-4.335149)} step: 125000
+
+ 43%|████▎     | 130000/300000 [48:31<1:08:15, 41.50it/s] 43%|████▎     | 130000/300000 [48:50<1:08:15, 41.50it/s]METRICS: {'training/actor_loss': Array(-0.2081342, dtype=float32), 'training/approx_kl': Array(0.12835069, dtype=float32), 'training/entropy': Array(0.22715001, dtype=float32), 'training/temp_loss': Array(0.3853951, dtype=float32), 'training/temperature': Array(0.31405705, dtype=float32), 'training/undisc_return': np.float32(-5.4971538)} step: 130000
+
+METRICS: {'exploration/disc_return': np.float32(-4.694851)} step: 130000
+
+step 135,000 / 300,000 (45%), 159,801 steps/h, 0.84 h elapsed, ~1.03 h left, made exit 0% of last 100 episodes
+ 45%|████▌     | 135000/300000 [50:37<1:07:10, 40.93it/s] 45%|████▌     | 135000/300000 [50:50<1:07:10, 40.93it/s]METRICS: {'training/actor_loss': Array(-0.10649773, dtype=float32), 'training/approx_kl': Array(0.13434736, dtype=float32), 'training/entropy': Array(0.14890754, dtype=float32), 'training/temp_loss': Array(0.34665605, dtype=float32), 'training/temperature': Array(0.30172667, dtype=float32), 'training/undisc_return': np.float32(-5.1982455)} step: 135000
+
+METRICS: {'exploration/disc_return': np.float32(-4.4632483)} step: 135000
+
+ 47%|████▋     | 140000/300000 [52:46<1:06:06, 40.34it/s] 47%|████▋     | 140000/300000 [53:00<1:06:06, 40.34it/s]METRICS: {'training/actor_loss': Array(-0.08186862, dtype=float32), 'training/approx_kl': Array(0.18782537, dtype=float32), 'training/entropy': Array(0.2954389, dtype=float32), 'training/temp_loss': Array(0.37560892, dtype=float32), 'training/temperature': Array(0.28994724, dtype=float32), 'training/undisc_return': np.float32(-5.0947585)} step: 140000
+
+METRICS: {'exploration/disc_return': np.float32(-4.3396654)} step: 140000
+
+ 48%|████▊     | 145000/300000 [55:16<1:08:13, 37.87it/s] 48%|████▊     | 145000/300000 [55:30<1:08:13, 37.87it/s]METRICS: {'training/actor_loss': Array(-0.23224922, dtype=float32), 'training/approx_kl': Array(0.13122067, dtype=float32), 'training/entropy': Array(0.24543938, dtype=float32), 'training/temp_loss': Array(0.3456838, dtype=float32), 'training/temperature': Array(0.27755973, dtype=float32), 'training/undisc_return': np.float32(-5.4720674)} step: 145000
+
+METRICS: {'exploration/disc_return': np.float32(-4.692038)} step: 145000
+
+step 150,000 / 300,000 (50%), 155,886 steps/h, 0.96 h elapsed, ~0.96 h left, made exit 0% of last 100 episodes
+ 50%|█████     | 150000/300000 [57:40<1:07:46, 36.89it/s] 50%|█████     | 150000/300000 [58:00<1:07:46, 36.89it/s]METRICS: {'training/actor_loss': Array(-0.09734233, dtype=float32), 'training/approx_kl': Array(0.1441615, dtype=float32), 'training/entropy': Array(0.07243348, dtype=float32), 'training/temp_loss': Array(0.28520313, dtype=float32), 'training/temperature': Array(0.26594016, dtype=float32), 'training/undisc_return': np.float32(-6.848086)} step: 150000
+
+METRICS: {'exploration/disc_return': np.float32(-5.987602)} step: 150000
+
+ 52%|█████▏    | 155000/300000 [1:00:01<1:06:15, 36.47it/s] 52%|█████▏    | 155000/300000 [1:00:20<1:06:15, 36.47it/s]METRICS: {'training/actor_loss': Array(0.04959533, dtype=float32), 'training/approx_kl': Array(0.11262867, dtype=float32), 'training/entropy': Array(0.24026471, dtype=float32), 'training/temp_loss': Array(0.3157906, dtype=float32), 'training/temperature': Array(0.2546155, dtype=float32), 'training/undisc_return': np.float32(-6.359912)} step: 155000
+
+METRICS: {'exploration/disc_return': np.float32(-5.559334)} step: 155000
+
+ 53%|█████▎    | 160000/300000 [1:02:22<1:04:28, 36.19it/s] 53%|█████▎    | 160000/300000 [1:02:40<1:04:28, 36.19it/s]METRICS: {'training/actor_loss': Array(-0.30356482, dtype=float32), 'training/approx_kl': Array(0.15791802, dtype=float32), 'training/entropy': Array(0.15398218, dtype=float32), 'training/temp_loss': Array(0.28171927, dtype=float32), 'training/temperature': Array(0.24412793, dtype=float32), 'training/undisc_return': np.float32(-4.30584)} step: 160000
+
+METRICS: {'exploration/disc_return': np.float32(-3.6231253)} step: 160000
+
+step 165,000 / 300,000 (55%), 153,185 steps/h, 1.08 h elapsed, ~0.88 h left, made exit 0% of last 100 episodes
+ 55%|█████▌    | 165000/300000 [1:04:34<1:01:22, 36.66it/s] 55%|█████▌    | 165000/300000 [1:04:50<1:01:22, 36.66it/s]METRICS: {'training/actor_loss': Array(-0.11931973, dtype=float32), 'training/approx_kl': Array(0.13897182, dtype=float32), 'training/entropy': Array(0.19888659, dtype=float32), 'training/temp_loss': Array(0.2802228, dtype=float32), 'training/temperature': Array(0.23373586, dtype=float32), 'training/undisc_return': np.float32(-5.3661256)} step: 165000
+
+METRICS: {'exploration/disc_return': np.float32(-4.645808)} step: 165000
+
+ 57%|█████▋    | 170000/300000 [1:06:55<59:46, 36.25it/s]   57%|█████▋    | 170000/300000 [1:07:10<59:46, 36.25it/s]METRICS: {'training/actor_loss': Array(0.00631139, dtype=float32), 'training/approx_kl': Array(0.17454784, dtype=float32), 'training/entropy': Array(0.18851522, dtype=float32), 'training/temp_loss': Array(0.2663986, dtype=float32), 'training/temperature': Array(0.22414404, dtype=float32), 'training/undisc_return': np.float32(-6.0202026)} step: 170000
+
+METRICS: {'exploration/disc_return': np.float32(-5.367294)} step: 170000
+
+ 58%|█████▊    | 175000/300000 [1:09:14<57:32, 36.20it/s] 58%|█████▊    | 175000/300000 [1:09:30<57:32, 36.20it/s]METRICS: {'training/actor_loss': Array(-0.05213923, dtype=float32), 'training/approx_kl': Array(0.22503145, dtype=float32), 'training/entropy': Array(0.1837942, dtype=float32), 'training/temp_loss': Array(0.2548556, dtype=float32), 'training/temperature': Array(0.21528707, dtype=float32), 'training/undisc_return': np.float32(-5.2828717)} step: 175000
+
+METRICS: {'exploration/disc_return': np.float32(-4.5970507)} step: 175000
+
+step 180,000 / 300,000 (60%), 150,906 steps/h, 1.19 h elapsed, ~0.80 h left, made exit 0% of last 100 episodes
+ 60%|██████    | 180000/300000 [1:11:30<55:01, 36.34it/s] 60%|██████    | 180000/300000 [1:11:50<55:01, 36.34it/s]METRICS: {'training/actor_loss': Array(-0.10152938, dtype=float32), 'training/approx_kl': Array(0.23554142, dtype=float32), 'training/entropy': Array(-0.00581321, dtype=float32), 'training/temp_loss': Array(0.20539686, dtype=float32), 'training/temperature': Array(0.20659786, dtype=float32), 'training/undisc_return': np.float32(-5.094828)} step: 180000
+
+METRICS: {'exploration/disc_return': np.float32(-4.396653)} step: 180000
+
+ 62%|██████▏   | 185000/300000 [1:13:50<53:02, 36.14it/s] 62%|██████▏   | 185000/300000 [1:14:10<53:02, 36.14it/s]METRICS: {'training/actor_loss': Array(-0.13184471, dtype=float32), 'training/approx_kl': Array(0.14189619, dtype=float32), 'training/entropy': Array(0.08000629, dtype=float32), 'training/temp_loss': Array(0.21392792, dtype=float32), 'training/temperature': Array(0.19808027, dtype=float32), 'training/undisc_return': np.float32(-4.8178153)} step: 185000
+
+METRICS: {'exploration/disc_return': np.float32(-4.10302)} step: 185000
+
+ 63%|██████▎   | 190000/300000 [1:16:05<50:21, 36.41it/s] 63%|██████▎   | 190000/300000 [1:16:20<50:21, 36.41it/s]METRICS: {'training/actor_loss': Array(0.06017627, dtype=float32), 'training/approx_kl': Array(0.13632536, dtype=float32), 'training/entropy': Array(0.14693472, dtype=float32), 'training/temp_loss': Array(0.21794607, dtype=float32), 'training/temperature': Array(0.19002482, dtype=float32), 'training/undisc_return': np.float32(-4.909599)} step: 190000
+
+METRICS: {'exploration/disc_return': np.float32(-4.2414)} step: 190000
+
+step 195,000 / 300,000 (65%), 149,355 steps/h, 1.31 h elapsed, ~0.70 h left, made exit 0% of last 100 episodes
+ 65%|██████▌   | 195000/300000 [1:18:16<47:24, 36.91it/s] 65%|██████▌   | 195000/300000 [1:18:30<47:24, 36.91it/s]METRICS: {'training/actor_loss': Array(-0.262408, dtype=float32), 'training/approx_kl': Array(0.2035556, dtype=float32), 'training/entropy': Array(0.0457538, dtype=float32), 'training/temp_loss': Array(0.19080539, dtype=float32), 'training/temperature': Array(0.18245727, dtype=float32), 'training/undisc_return': np.float32(-4.7625427)} step: 195000
+
+METRICS: {'exploration/disc_return': np.float32(-4.101911)} step: 195000
+
+ 67%|██████▋   | 200000/300000 [1:20:18<43:44, 38.10it/s] 67%|██████▋   | 200000/300000 [1:20:30<43:44, 38.10it/s]METRICS: {'training/actor_loss': Array(-0.1316482, dtype=float32), 'training/approx_kl': Array(0.17021896, dtype=float32), 'training/entropy': Array(0.10452314, dtype=float32), 'training/temp_loss': Array(0.1932716, dtype=float32), 'training/temperature': Array(0.17498194, dtype=float32), 'training/undisc_return': np.float32(-4.1727166)} step: 200000
+
+METRICS: {'exploration/disc_return': np.float32(-3.5183249)} step: 200000
+
+ 68%|██████▊   | 205000/300000 [1:22:15<40:11, 39.39it/s] 68%|██████▊   | 205000/300000 [1:22:30<40:11, 39.39it/s]METRICS: {'training/actor_loss': Array(-0.19464886, dtype=float32), 'training/approx_kl': Array(0.13539314, dtype=float32), 'training/entropy': Array(-0.04579042, dtype=float32), 'training/temp_loss': Array(0.16025992, dtype=float32), 'training/temperature': Array(0.16795044, dtype=float32), 'training/undisc_return': np.float32(-3.8646536)} step: 205000
+
+METRICS: {'exploration/disc_return': np.float32(-3.311309)} step: 205000
+
+step 210,000 / 300,000 (70%), 149,444 steps/h, 1.41 h elapsed, ~0.60 h left, made exit 0% of last 100 episodes
+ 70%|███████   | 210000/300000 [1:24:15<37:28, 40.02it/s] 70%|███████   | 210000/300000 [1:24:30<37:28, 40.02it/s]METRICS: {'training/actor_loss': Array(-0.1380874, dtype=float32), 'training/approx_kl': Array(0.17570518, dtype=float32), 'training/entropy': Array(0.06076873, dtype=float32), 'training/temp_loss': Array(0.17100938, dtype=float32), 'training/temperature': Array(0.16121268, dtype=float32), 'training/undisc_return': np.float32(-3.2662084)} step: 210000
+
+METRICS: {'exploration/disc_return': np.float32(-2.6564386)} step: 210000
+
+ 72%|███████▏  | 215000/300000 [1:26:15<34:57, 40.52it/s] 72%|███████▏  | 215000/300000 [1:26:30<34:57, 40.52it/s]METRICS: {'training/actor_loss': Array(0.04241027, dtype=float32), 'training/approx_kl': Array(0.10729043, dtype=float32), 'training/entropy': Array(0.00298091, dtype=float32), 'training/temp_loss': Array(0.15507029, dtype=float32), 'training/temperature': Array(0.15460941, dtype=float32), 'training/undisc_return': np.float32(-3.9379733)} step: 215000
+
+METRICS: {'exploration/disc_return': np.float32(-3.3809721)} step: 215000
+
+ 73%|███████▎  | 220000/300000 [1:28:14<32:34, 40.93it/s] 73%|███████▎  | 220000/300000 [1:28:30<32:34, 40.93it/s]METRICS: {'training/actor_loss': Array(-0.05393776, dtype=float32), 'training/approx_kl': Array(0.1328963, dtype=float32), 'training/entropy': Array(0.04235231, dtype=float32), 'training/temp_loss': Array(0.15457776, dtype=float32), 'training/temperature': Array(0.14829704, dtype=float32), 'training/undisc_return': np.float32(-3.3830311)} step: 220000
+
+METRICS: {'exploration/disc_return': np.float32(-2.702948)} step: 220000
+
+step 225,000 / 300,000 (75%), 149,444 steps/h, 1.51 h elapsed, ~0.50 h left, made exit 0% of last 100 episodes
+ 75%|███████▌  | 225000/300000 [1:30:16<30:32, 40.93it/s] 75%|███████▌  | 225000/300000 [1:30:30<30:32, 40.93it/s]METRICS: {'training/actor_loss': Array(0.02134435, dtype=float32), 'training/approx_kl': Array(0.1404488, dtype=float32), 'training/entropy': Array(0.0357701, dtype=float32), 'training/temp_loss': Array(0.14736627, dtype=float32), 'training/temperature': Array(0.14227702, dtype=float32), 'training/undisc_return': np.float32(-2.7055204)} step: 225000
+
+METRICS: {'exploration/disc_return': np.float32(-2.1492958)} step: 225000
+
+ 77%|███████▋  | 230000/300000 [1:32:15<28:15, 41.28it/s] 77%|███████▋  | 230000/300000 [1:32:30<28:15, 41.28it/s]METRICS: {'training/actor_loss': Array(-0.10247798, dtype=float32), 'training/approx_kl': Array(0.2796933, dtype=float32), 'training/entropy': Array(-0.08711477, dtype=float32), 'training/temp_loss': Array(0.12468249, dtype=float32), 'training/temperature': Array(0.13658068, dtype=float32), 'training/undisc_return': np.float32(-3.5602486)} step: 230000
+
+METRICS: {'exploration/disc_return': np.float32(-2.9205697)} step: 230000
+
+ 78%|███████▊  | 235000/300000 [1:34:15<26:12, 41.34it/s] 78%|███████▊  | 235000/300000 [1:34:30<26:12, 41.34it/s]METRICS: {'training/actor_loss': Array(-0.04500575, dtype=float32), 'training/approx_kl': Array(0.12536623, dtype=float32), 'training/entropy': Array(-0.05565432, dtype=float32), 'training/temp_loss': Array(0.1238628, dtype=float32), 'training/temperature': Array(0.13116257, dtype=float32), 'training/undisc_return': np.float32(-4.315505)} step: 235000
+
+METRICS: {'exploration/disc_return': np.float32(-3.6383276)} step: 235000
+
+step 240,000 / 300,000 (80%), 149,529 steps/h, 1.61 h elapsed, ~0.40 h left, made exit 0% of last 100 episodes
+ 80%|████████  | 240000/300000 [1:36:14<24:03, 41.56it/s] 80%|████████  | 240000/300000 [1:36:30<24:03, 41.56it/s]METRICS: {'training/actor_loss': Array(-0.13316599, dtype=float32), 'training/approx_kl': Array(0.152055, dtype=float32), 'training/entropy': Array(-0.1520279, dtype=float32), 'training/temp_loss': Array(0.10696943, dtype=float32), 'training/temperature': Array(0.12614734, dtype=float32), 'training/undisc_return': np.float32(-2.635834)} step: 240000
+
+METRICS: {'exploration/disc_return': np.float32(-2.2029302)} step: 240000
+
+ 82%|████████▏ | 245000/300000 [1:38:15<22:03, 41.56it/s] 82%|████████▏ | 245000/300000 [1:38:30<22:03, 41.56it/s]METRICS: {'training/actor_loss': Array(-0.02585206, dtype=float32), 'training/approx_kl': Array(0.12752122, dtype=float32), 'training/entropy': Array(-0.16139327, dtype=float32), 'training/temp_loss': Array(0.10169377, dtype=float32), 'training/temperature': Array(0.12126515, dtype=float32), 'training/undisc_return': np.float32(-2.921928)} step: 245000
+
+METRICS: {'exploration/disc_return': np.float32(-2.37214)} step: 245000
+
+ 83%|████████▎ | 250000/300000 [1:40:18<20:13, 41.20it/s] 83%|████████▎ | 250000/300000 [1:40:30<20:13, 41.20it/s]METRICS: {'training/actor_loss': Array(-0.1015371, dtype=float32), 'training/approx_kl': Array(0.12460942, dtype=float32), 'training/entropy': Array(-0.14669101, dtype=float32), 'training/temp_loss': Array(0.0992705, dtype=float32), 'training/temperature': Array(0.11633594, dtype=float32), 'training/undisc_return': np.float32(-3.685506)} step: 250000
+
+METRICS: {'exploration/disc_return': np.float32(-3.1679976)} step: 250000
+
+step 255,000 / 300,000 (85%), 149,693 steps/h, 1.70 h elapsed, ~0.30 h left, made exit 0% of last 100 episodes
+ 85%|████████▌ | 255000/300000 [1:42:09<17:42, 42.36it/s] 85%|████████▌ | 255000/300000 [1:42:20<17:42, 42.36it/s]METRICS: {'training/actor_loss': Array(-0.04743547, dtype=float32), 'training/approx_kl': Array(0.12517494, dtype=float32), 'training/entropy': Array(-0.1343191, dtype=float32), 'training/temp_loss': Array(0.09658308, dtype=float32), 'training/temperature': Array(0.11156891, dtype=float32), 'training/undisc_return': np.float32(-4.06309)} step: 255000
+
+METRICS: {'exploration/disc_return': np.float32(-3.4763813)} step: 255000
+
+ 87%|████████▋ | 260000/300000 [1:43:54<15:13, 43.78it/s] 87%|████████▋ | 260000/300000 [1:44:10<15:13, 43.78it/s]METRICS: {'training/actor_loss': Array(-0.02313424, dtype=float32), 'training/approx_kl': Array(0.16880976, dtype=float32), 'training/entropy': Array(-0.07930421, dtype=float32), 'training/temp_loss': Array(0.0983991, dtype=float32), 'training/temperature': Array(0.10687471, dtype=float32), 'training/undisc_return': np.float32(-4.568823)} step: 260000
+
+METRICS: {'exploration/disc_return': np.float32(-3.9739847)} step: 260000
+
+ 88%|████████▊ | 265000/300000 [1:45:43<13:07, 44.42it/s] 88%|████████▊ | 265000/300000 [1:46:00<13:07, 44.42it/s]METRICS: {'training/actor_loss': Array(-0.05556147, dtype=float32), 'training/approx_kl': Array(0.20747833, dtype=float32), 'training/entropy': Array(-0.04867017, dtype=float32), 'training/temp_loss': Array(0.09731345, dtype=float32), 'training/temperature': Array(0.10229202, dtype=float32), 'training/undisc_return': np.float32(-4.2738013)} step: 265000
+
+METRICS: {'exploration/disc_return': np.float32(-3.7814019)} step: 265000
+
+step 270,000 / 300,000 (90%), 150,533 steps/h, 1.79 h elapsed, ~0.20 h left, made exit 0% of last 100 episodes
+ 90%|█████████ | 270000/300000 [1:47:33<11:11, 44.66it/s] 90%|█████████ | 270000/300000 [1:47:50<11:11, 44.66it/s]METRICS: {'training/actor_loss': Array(-0.09152158, dtype=float32), 'training/approx_kl': Array(0.1939932, dtype=float32), 'training/entropy': Array(-0.07401338, dtype=float32), 'training/temp_loss': Array(0.09095585, dtype=float32), 'training/temperature': Array(0.09822588, dtype=float32), 'training/undisc_return': np.float32(-3.9146223)} step: 270000
+
+METRICS: {'exploration/disc_return': np.float32(-3.2582345)} step: 270000
+
+ 92%|█████████▏| 275000/300000 [1:49:25<09:18, 44.72it/s] 92%|█████████▏| 275000/300000 [1:49:40<09:18, 44.72it/s]METRICS: {'training/actor_loss': Array(-0.04112822, dtype=float32), 'training/approx_kl': Array(0.1773898, dtype=float32), 'training/entropy': Array(-0.149958, dtype=float32), 'training/temp_loss': Array(0.08025975, dtype=float32), 'training/temperature': Array(0.09441857, dtype=float32), 'training/undisc_return': np.float32(-3.5779507)} step: 275000
+
+METRICS: {'exploration/disc_return': np.float32(-2.880123)} step: 275000
+
+ 93%|█████████▎| 280000/300000 [1:51:13<07:23, 45.09it/s] 93%|█████████▎| 280000/300000 [1:51:30<07:23, 45.09it/s]METRICS: {'training/actor_loss': Array(-0.07583091, dtype=float32), 'training/approx_kl': Array(0.32719037, dtype=float32), 'training/entropy': Array(-0.22681567, dtype=float32), 'training/temp_loss': Array(0.07040804, dtype=float32), 'training/temperature': Array(0.09106243, dtype=float32), 'training/undisc_return': np.float32(-3.11352)} step: 280000
+
+METRICS: {'exploration/disc_return': np.float32(-2.635289)} step: 280000
+
+step 285,000 / 300,000 (95%), 151,201 steps/h, 1.88 h elapsed, ~0.10 h left, made exit 0% of last 100 episodes
+ 95%|█████████▌| 285000/300000 [1:53:02<05:30, 45.40it/s] 95%|█████████▌| 285000/300000 [1:53:20<05:30, 45.40it/s]METRICS: {'training/actor_loss': Array(-0.07251008, dtype=float32), 'training/approx_kl': Array(0.1764073, dtype=float32), 'training/entropy': Array(-0.3130791, dtype=float32), 'training/temp_loss': Array(0.06037848, dtype=float32), 'training/temperature': Array(0.08789729, dtype=float32), 'training/undisc_return': np.float32(-2.1155293)} step: 285000
+
+METRICS: {'exploration/disc_return': np.float32(-1.6741972)} step: 285000
+
+ 97%|█████████▋| 290000/300000 [1:54:52<03:40, 45.34it/s] 97%|█████████▋| 290000/300000 [1:55:10<03:40, 45.34it/s]METRICS: {'training/actor_loss': Array(-0.09529097, dtype=float32), 'training/approx_kl': Array(0.14681838, dtype=float32), 'training/entropy': Array(-0.37007016, dtype=float32), 'training/temp_loss': Array(0.05347704, dtype=float32), 'training/temperature': Array(0.08489364, dtype=float32), 'training/undisc_return': np.float32(-2.5074403)} step: 290000
+
+METRICS: {'exploration/disc_return': np.float32(-2.0316556)} step: 290000
+
+ 98%|█████████▊| 295000/300000 [1:56:41<01:49, 45.52it/s] 98%|█████████▊| 295000/300000 [1:57:00<01:49, 45.52it/s]METRICS: {'training/actor_loss': Array(0.00355341, dtype=float32), 'training/approx_kl': Array(0.26416045, dtype=float32), 'training/entropy': Array(-0.35755885, dtype=float32), 'training/temp_loss': Array(0.05269788, dtype=float32), 'training/temperature': Array(0.08202756, dtype=float32), 'training/undisc_return': np.float32(-2.2412736)} step: 295000
+
+METRICS: {'exploration/disc_return': np.float32(-1.7947396)} step: 295000
+
+step 300,000 / 300,000 (100%), 151,859 steps/h, 1.98 h elapsed, ~0.00 h left, made exit 0% of last 100 episodes
+100%|██████████| 300000/300000 [1:58:28<00:00, 45.91it/s]100%|██████████| 300000/300000 [1:58:40<00:00, 45.91it/s]METRICS: {'training/actor_loss': Array(-0.06674378, dtype=float32), 'training/approx_kl': Array(0.22143357, dtype=float32), 'training/entropy': Array(-0.43475345, dtype=float32), 'training/temp_loss': Array(0.04488301, dtype=float32), 'training/temperature': Array(0.07940431, dtype=float32), 'training/undisc_return': np.float32(-2.8915975)} step: 300000
+
+METRICS: {'exploration/disc_return': np.float32(-2.3915913)} step: 300000
+
+100%|██████████| 300000/300000 [1:58:50<00:00, 42.07it/s]
+PPOPLUS METRICS FINISH
+saved /home/abhi/Projects/Deep-Learning-Merge-Traffic/Merging-Traffic/Full_test/trained/ppo_plus_simba_s0.zip
