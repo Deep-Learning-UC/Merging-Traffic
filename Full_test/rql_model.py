@@ -92,6 +92,10 @@ class FlowODE:
 
     @torch.no_grad()
     def sample_action(self, s, deterministic=False):
+        return self.generate(s, deterministic)
+
+    def generate(self, s, deterministic=False):
+        # same as sample_action but keeps gradients, the actor's Q-guidance loss needs them
         B = s.shape[0]
         device = s.device
         action_dim = self.actor.net[-1].out_features
@@ -107,18 +111,23 @@ class FlowODE:
 
         return x_t
 
+    @torch.no_grad()
     def reverse_flow(self, s, action, target_t):
+        # each sample goes back to its own target_t, before every sample stopped at target_t.min()
+        # x_t lands on the grid time floor(t / dt) * dt, which gets returned too so the critic sees the real time
         B = s.shape[0]
         device = s.device
         x_t = action.clone()
         dt = 1.0 / self.num_steps
 
         for i in reversed(range(self.num_steps)):
+            active = ((i + 1) * dt > target_t).float()[:, None]  # still above its target time
+            if not active.any():
+                break
             tau_val = (i + 1) * dt
             tau = torch.full((B,), tau_val, device=device)
             v = self.actor(s, x_t, tau)
-            x_t = x_t - v * dt
-            if (i * dt) <= target_t.min().item():
-                break
+            x_t = x_t - active * v * dt
 
-        return x_t
+        landed_t = torch.floor(target_t / dt + 1e-6).clamp(0, self.num_steps) * dt
+        return x_t, landed_t

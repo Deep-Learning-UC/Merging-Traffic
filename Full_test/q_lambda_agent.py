@@ -102,6 +102,20 @@ def project(distribution, shift, scale, support):
     return out
 
 
+@torch.no_grad()
+def project_batch(distributions, shifts, scales, support):
+    """project() for a whole batch at once: distributions [B, ATOMS], shifts and scales [B]"""
+    z = (shifts[:, None] + scales[:, None] * support[None]).clamp(V_MIN, V_MAX)
+    b = (z - V_MIN) / ((V_MAX - V_MIN) / (ATOMS - 1))
+    low = b.floor().long().clamp(0, ATOMS - 1)
+    high = b.ceil().long().clamp(0, ATOMS - 1)
+    out = torch.zeros_like(distributions)
+    out.scatter_add_(1, low, distributions * (high.float() - b))
+    out.scatter_add_(1, high, distributions * (b - low.float()))
+    out.scatter_add_(1, low, distributions * (low == high).float())
+    return out
+
+
 class QLambdaAgent:
     def __init__(self, obs_dim, num_actions):
         self.actions = num_actions
@@ -172,6 +186,60 @@ class QLambdaAgent:
                 break
         return target_mass  # signed, sums to 1; intentionally not clamped
 
+    @torch.no_grad()
+    def signed_targets(self, trajectories):
+        """signed_target() for every trajectory at once, same math with a few batched network calls
+
+        every step of every trajectory gets flattened into one batch. the loop in signed_target()
+        only breaks at terminated/truncated which is always the last step of a sampled slice
+        (slices never cross an episode end) so every step gets used here too
+        """
+        rows, prefixes, discounts, powers, next_eps = [], [], [], [], []
+        owner, firsts = [], []
+        for k, trajectory in enumerate(trajectories):
+            firsts.append(len(rows))
+            prefix, discount = 0.0, 1.0
+            for i, step in enumerate(trajectory):
+                rows.append(step)
+                prefixes.append(prefix)
+                discounts.append(discount)
+                powers.append(LAM ** i)
+                next_eps.append(trajectory[i + 1][6] if i + 1 < len(trajectory) else step[6])
+                owner.append(k)
+                prefix += discount * step[2]
+                discount *= GAMMA
+
+        f32 = lambda x: torch.as_tensor(np.asarray(x, np.float32), device=DEVICE)
+        states = f32([r[0] for r in rows])
+        actions = torch.as_tensor([r[1] for r in rows], dtype=torch.long, device=DEVICE)
+        rewards = f32([r[2] for r in rows])
+        next_states = f32([r[3] for r in rows])
+        terminated = torch.as_tensor([r[4] for r in rows], dtype=torch.bool, device=DEVICE)
+        prefixes, discounts, powers, next_eps = f32(prefixes), f32(discounts), f32(powers), f32(next_eps)
+        owner = torch.as_tensor(owner, dtype=torch.long, device=DEVICE)
+        support, n = self.target.support, len(rows)
+
+        # eta(s_t, a_t) for every step, the first step of each trajectory is also the starting mass
+        eta_sa = self.target(states)[torch.arange(n, device=DEVICE), actions]
+        target_mass = eta_sa[torch.as_tensor(firsts, dtype=torch.long, device=DEVICE)].clone()
+        negative = project_batch(eta_sa, prefixes, discounts, support)
+
+        # eta_pi(s_{t+1}) from policy_distribution(), or a point mass at 0 if terminated
+        atom_dists = self.target(next_states)
+        greedy = self.online.q_values(next_states).argmax(-1)
+        mu = (next_eps / self.actions)[:, None].repeat(1, self.actions)
+        mu[torch.arange(n, device=DEVICE), greedy] += 1.0 - next_eps
+        pi = (1.0 - ALPHA) * mu
+        pi[torch.arange(n, device=DEVICE), greedy] += ALPHA
+        bootstrap = (pi[:, :, None] * atom_dists).sum(1)
+        bootstrap[terminated] = 0.0
+        bootstrap[terminated, ATOMS // 2] = 1.0
+        scales = torch.where(terminated, torch.zeros_like(discounts), discounts * GAMMA)
+        positive = project_batch(bootstrap, prefixes + discounts * rewards, scales, support)
+
+        target_mass.index_add_(0, owner, powers[:, None] * (positive - negative))
+        return target_mass
+
     def update(self):
         if self.memory.count < max(LEARNING_STARTS, BATCH_SIZE):
             return None
@@ -181,7 +249,7 @@ class QLambdaAgent:
         initial_actions = torch.as_tensor([tr[0][1] for tr in trajectories],
                                           dtype=torch.long, device=DEVICE)
         with torch.no_grad():
-            signed_targets = torch.stack([self.signed_target(tr) for tr in trajectories])
+            signed_targets = self.signed_targets(trajectories)  # batched signed_target()
         selected = self.online(initial_states)[torch.arange(BATCH_SIZE, device=DEVICE),
                                                 initial_actions]
         # Equivalent to Eq. (6): weighted KL gradients, even for signed mass.

@@ -115,7 +115,7 @@ class RQL:
             y = rewards + (1.0 - dones) * self.gamma * target_q
 
         t = torch.rand(self.batch_size, device=self.device)
-        x_t = self.ode.reverse_flow(states, actions, t)
+        x_t, t = self.ode.reverse_flow(states, actions, t)  # t snapped to where x_t actually is
 
         current_q1, current_q2 = self.critic(states, x_t, t)
         critic_loss = F.mse_loss(current_q1, y) + F.mse_loss(current_q2, y)
@@ -133,7 +133,9 @@ class RQL:
         predicted_velocity = self.actor(states, x_t_linear, t_actor)
         flow_loss = F.mse_loss(predicted_velocity, target_velocity)
 
-        sampled_actions = self.ode.sample_action(states, deterministic=False)
+        # generate() keeps gradients so q_loss actually pushes the actor toward higher Q actions
+        # (sample_action() is no_grad, which made q_loss do nothing before)
+        sampled_actions = self.ode.generate(states, deterministic=False)
         t_ones = torch.ones(self.batch_size, device=self.device)
         q1_actor, q2_actor = self.critic(states, sampled_actions, t_ones)
         q_loss = -torch.min(q1_actor, q2_actor).mean()
@@ -143,6 +145,7 @@ class RQL:
         self.actor_optim.zero_grad()
         total_actor_loss.backward()
         self.actor_optim.step()
+        self.critic_optim.zero_grad()  # q_loss also left gradients on the critic, clear them
 
         # Target critic soft-update
         for param, target_param in zip(self.critic.parameters(), self.target_critic.parameters()):
