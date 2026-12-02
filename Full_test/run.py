@@ -271,7 +271,7 @@ def train(model, use_simba, seed, steps):
             agent.learn(steps)
     agent.save(path)
     ckpt.unlink(missing_ok=True)  # finished, the checkpoint isn't needed any more
-    print(f"saved {path}", flush=True)
+    print(f"saved {path.relative_to(OUT)}", flush=True)  # relative, so logs don't carry this machine's paths
 
 
 def evaluate(model, use_simba, seed, episodes):

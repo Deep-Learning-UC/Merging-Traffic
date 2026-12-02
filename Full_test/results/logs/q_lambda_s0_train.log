@@ -19,4 +19,4 @@ step 255,000 / 300,000 (85%), 93,395 steps/h, 2.73 h elapsed, ~0.48 h left, made
 step 270,000 / 300,000 (90%), 93,158 steps/h, 2.90 h elapsed, ~0.32 h left, made exit 78% of last 100 episodes
 step 285,000 / 300,000 (95%), 92,979 steps/h, 3.07 h elapsed, ~0.16 h left, made exit 85% of last 100 episodes
 step 300,000 / 300,000 (100%), 92,792 steps/h, 3.23 h elapsed, ~0.00 h left, made exit 67% of last 100 episodes
-saved /home/abhi/Projects/Deep-Learning-Merge-Traffic/Merging-Traffic/Full_test/trained/q_lambda_s0.pth
+saved trained/q_lambda_s0.pth

@@ -262,4 +262,4 @@ METRICS: {'exploration/disc_return': np.float32(-2.474291)} step: 300000
 
 100%|██████████| 300000/300000 [2:01:21<00:00, 41.20it/s]
 PPOPLUS METRICS FINISH
-saved /home/abhi/Projects/Deep-Learning-Merge-Traffic/Merging-Traffic/Full_test/trained/ppo_plus_simba_s2.zip
+saved trained/ppo_plus_simba_s2.zip

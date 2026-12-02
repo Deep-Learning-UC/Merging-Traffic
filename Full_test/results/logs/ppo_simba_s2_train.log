@@ -19,4 +19,4 @@ step 255,000 / 300,000 (85%), 179,966 steps/h, 1.42 h elapsed, ~0.25 h left, mad
 step 270,000 / 300,000 (90%), 182,610 steps/h, 1.48 h elapsed, ~0.16 h left, made exit 25% of last 100 episodes
 step 285,000 / 300,000 (95%), 185,611 steps/h, 1.54 h elapsed, ~0.08 h left, made exit 28% of last 100 episodes
 step 300,000 / 300,000 (100%), 188,251 steps/h, 1.59 h elapsed, ~0.00 h left, made exit 18% of last 100 episodes
-saved /home/abhi/Projects/Deep-Learning-Merge-Traffic/Merging-Traffic/Full_test/trained/ppo_simba_s2.zip
+saved trained/ppo_simba_s2.zip
