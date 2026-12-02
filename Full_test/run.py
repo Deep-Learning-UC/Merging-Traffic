@@ -58,7 +58,7 @@ set_output(HERE)
 EVAL_SEED = 10_000  # far from the training seeds so evaluation roads are unseen
 SEEDS = [0, 1, 2, 3, 4]  # midterm plan: at least 5 seeds per model
 EVAL_EPISODES = 50       # midterm plan: 50+ evaluation episodes
-STEPS = 150_000          # half of profile_test's 300k (TRAIN["max_steps"]) to fit our compute; same for every run
+STEPS = 300_000          # same as profile_test (TRAIN["max_steps"]) and the benchmark runs; same for every run
 BOOTSTRAPS = 2000
 
 
@@ -96,7 +96,8 @@ def new_env(model):
 
 class EpisodeLog(gym.Wrapper):
     """Writes one CSV row per finished training episode: step, reward, length, outcome.
-    Also prints a progress line every 5% of the total steps (shows up in results/logs/)."""
+    Also prints a progress line every 5% of the total steps (shows up in results/logs/) with the
+    speed so far and the time left for the whole run."""
 
     def __init__(self, env, path, total_steps):
         super().__init__(env)
@@ -112,10 +113,11 @@ class EpisodeLog(gym.Wrapper):
     def progress(self):
         hours = (time.time() - self.start) / 3600
         left = max(0.0, hours * (self.total - self.steps) / self.steps)  # PPO+ can overshoot the total
+        per_hour = self.steps / hours if hours else 0.0
         exits = f", made exit {100 * self.recent.count('made exit') / len(self.recent):.0f}% of last " \
                 f"{len(self.recent)} episodes" if self.recent else ""
         print(f"step {self.steps:,} / {self.total:,} ({100 * self.steps / self.total:.0f}%), "
-              f"{hours:.2f} h elapsed, ~{left:.2f} h left{exits}", flush=True)
+              f"{per_hour:,.0f} steps/h, {hours:.2f} h elapsed, ~{left:.2f} h left{exits}", flush=True)
 
     def reset(self, **kwargs):
         self.reward = self.length = 0
@@ -347,7 +349,7 @@ if __name__ == "__main__":
                         help=f"{', '.join(ACTION_TYPE)} (train/eval: exactly one; all: any, default every model)")
     parser.add_argument("--simba", action="store_true", help="use the SimBa version (train/eval)")
     parser.add_argument("--seeds", type=int, nargs="+", default=SEEDS, help="seeds to run (default: 0 1 2 3 4)")
-    parser.add_argument("--steps", type=int, default=STEPS, help="training steps (default 150000)")
+    parser.add_argument("--steps", type=int, default=STEPS, help=f"training steps (default {STEPS})")
     parser.add_argument("--episodes", type=int, default=EVAL_EPISODES, help="eval episodes (default 50)")
     parser.add_argument("--jobs", type=int, default=1, help="all: runs at the same time (default 1)")
     parser.add_argument("--out", default=str(HERE),

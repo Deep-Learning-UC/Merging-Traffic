@@ -17,14 +17,13 @@ so i had to edit some of the internals of PPO+ to use this VecMonitor() appropri
 """
 SB3-style wrapper around PPO+ so train.py / main.py / evaluate.py can treat it like DQN, PPO and A2C.
 
-Put this next to train.py. It expects the upstream package at profile_test/ppo_plus/ with its
-original imports (from ppo_plus.xxx import ...).
+It expects the PPO+ package next to it (ppo_plus/, imported as `from ppo_plus.xxx import ...`).
 
-Why the training loop is copied here instead of calling ppo_plus.agent.run_training():
-run_training() never hands the agent back until it finishes, so there would be no checkpoints
-and no early stop at goal_exit_rate. The loop below mirrors run_training() line for line, and
-calls Progress (your existing callback) once per policy update, i.e. every `policy_steps` steps.
-This replaces the Metrics class, so you don't need one.
+learn() calls ppo_plus.agent.run_training() once for the whole run, which only hands the agent
+back when training ends. So there are no checkpoints, no early stop at goal_exit_rate, and the
+`callback` argument is ignored. run.py's EpisodeLog wrapper does the per-episode logging instead.
+The training length comes from settings["total_steps"], not from learn()'s total_timesteps, and
+PPO+ can overshoot it slightly. Metrics below is a stub that run_training() logs to.
 """
 import pickle
 import zipfile

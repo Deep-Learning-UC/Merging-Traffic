@@ -14,7 +14,7 @@ python run.py summary                            # IQM + 95% bootstrap CI over s
 ```
 
 Models: `ppo`, `ppo-plus`, `rql`, `q-lambda`. Options: `--seeds` (default 0 1 2 3 4),
-`--steps` (default 150,000, half of profile_test's 300k to fit our compute), `--episodes` (default 50), `--jobs` (for `all`, default 1).
+`--steps` (default 300,000, same as profile_test), `--episodes` (default 50), `--jobs` (for `all`, default 1).
 Hyperparameters come from `profile_test/variables.py`. The defaults follow the midterm plan:
 5 seeds, 50 evaluation episodes, interquartile mean (IQM) with bootstrapped confidence intervals,
 reporting crash rate and time to exit next to exit rate.
@@ -22,7 +22,9 @@ reporting crash rate and time to exit next to exit rate.
 `all` starts every (model, SimBa, seed) run as its own process, which also keeps PPO+ SimBa and
 non-SimBa apart. It skips any run whose model or eval result already exists, so you can stop it
 and start it again later. To redo a run, delete its file in `trained/` or `results/eval/`. Each
-run's output goes to `results/logs/`, and the console only shows start / done lines.
+run's output goes to `results/logs/`, and the console only shows start / done lines. Training
+logs print a progress line every 5% with the speed (steps/h), the time left for that run, and the
+exit rate over the last 100 episodes.
 
 ### Quick test run
 
@@ -48,14 +50,16 @@ Outputs:
 | `results/logs/ppo_simba_s0_train.log` | that run's console output (`all` only) |
 | `results/summary.md` | comparison table (IQM [95% CI]) plus SimBa on minus off differences |
 
-## Copied models (unchanged)
+## Copied models
 
-| Model | Files | Copied from |
-| --- | --- | --- |
-| PPO | none, it's `stable_baselines3.PPO` | |
-| PPO+ | `ppo_plus/`, `ppo_plus_wrapper.py` | `profile_test/` |
-| Reversal Q (RQL) | `rql_model.py`, `rql_wrapper.py` | `profile_test/` |
-| Q(lambda)-C51 | `q_lambda_agent.py` | `docs/research/test_code/` |
+| Model | Files | Copied from | Changed since copying |
+| --- | --- | --- | --- |
+| PPO | none, it's `stable_baselines3.PPO` | | |
+| PPO+ | `ppo_plus/`, `ppo_plus_wrapper.py` | `profile_test/` | `tracking.py` only (see below) |
+| Reversal Q (RQL) | `rql_model.py`, `rql_wrapper.py` | `profile_test/` | yes: fixes, e.g. the actor's Q-guidance now gets gradients (`generate()`), flow reversal stops at each sample's own time, and the action blow-up fix below |
+| Q(lambda)-C51 | `q_lambda_agent.py` | `docs/research/test_code/` | yes: `signed_targets()` batches `signed_target()` for speed (checked to match the loop to ~1e-6) |
+
+The `profile_test/` and `docs/` copies are the older versions. Don't train with them.
 
 `ppo_plus_wrapper.py` still imports `profile_test_environment` and `train` from `profile_test/`.
 `simba.py` puts that folder on the import path, so import a `*_simba` file (or `simba`) first.
@@ -75,7 +79,9 @@ differences:
 - The hidden MLPs are replaced with SimBa residual blocks (`simba.py`, `simba_flax.py` for PPO+).
   Same width as the original (256), 2 blocks.
 - Observations are normalized with a running mean and variance, clipped to +/-10.
-  The stats update during training only.
+  The stats update during training only. PPO, PPO+ and RQL get this from SB3's `VecNormalize`;
+  Q(lambda) does it itself, storing raw observations in replay and normalizing them with the
+  current stats when a batch is sampled.
 - `predict()` / `act()` still take raw observations.
 - `save()` writes an extra `NAME_obs_norm.npz` next to the model, and `load()` reads it back.
   Keep the two files together.
@@ -86,3 +92,45 @@ builds its networks.
 
 `ppo_plus/tracking.py` was changed in one place: `wandb` is imported inside `setup_wandb()`
 instead of at the top, so PPO+ runs without wandb installed (W&B logging is turned off anyway).
+
+## RQL action blow-up (fixed)
+
+The first 300k-step RQL run diverged. Without SimBa, the flow actor's outputs grew ~100x per
+integration step, to ~1e21 (one seed's weights went fully NaN), so the argmax froze on a single
+action every step: two seeds crashed 100% of eval episodes, and the third "made" 26% only because
+it always steered left. Nothing bounded the generated actions, so the Q-guidance loss kept pushing
+them toward ever larger vectors the critic overrated. SimBa's LayerNorm hid it (those runs stayed
+finite and used every action).
+
+`rql_wrapper.py` now:
+- clamps generated actions to [-1, 1] wherever the critic scores them (Q-target and Q-guidance,
+  `ACTION_CLAMP`). This is the fix that stopped the blow-up
+- stores the one-hot of the action the env actually ran in replay (warm-up already did), not
+  the raw flow output
+- clips actor and critic gradient norms at 10 (`MAX_GRAD_NORM`, same as Q(lambda))
+
+Both RQL arms use this code, so their results are comparable. Retrain any RQL model trained
+before this change.
+
+## Known issues
+
+Documented for the report rather than fixed, so every teammate runs the same code.
+
+- **SimBa networks are much bigger** than the baselines (4x-wide residual MLPs), so SimBa vs
+  no SimBa also compares parameter counts.
+- **RQL and PPO+ treat the 120 s timeout as a real episode end** (no bootstrapping on
+  truncation). PPO and Q(lambda) handle it correctly. Timeouts are rare: 0-1.7% of training
+  episodes in a partial 300k run, almost all of them RQL.
+- **RQL-SimBa and PPO+-SimBa store already-normalized observations in replay**, so old
+  transitions keep the normalization stats from when they were stored (RQL buffer 100k, PPO+
+  critic buffer 50k). Probably a small effect since the stats settle early. Q(lambda)-SimBa
+  normalizes at sample time instead.
+- **RQL's critic is never trained at flow time t = 1.0** (`reverse_flow` rounds the sampled
+  time down to 0.0-0.9) but is queried at t = 1.0 for the Q-target and the actor's guidance.
+  Not yet tested whether this hurts.
+- **PPO+ never reaches the exit** in our runs: it learns to stay on the road and drive the route,
+  then crashes or drives past the angled exit ramp (continuous steering).
+- **Design choices that make learning harder** (not bugs): RQL's actor loss weights Q-guidance
+  at 0.1 against imitating the replay buffer; Q(lambda)'s epsilon decays over 80% of training
+  and its C51 support is fixed at [-20, 20]; PPO+ only supports continuous actions while the
+  others are discrete.

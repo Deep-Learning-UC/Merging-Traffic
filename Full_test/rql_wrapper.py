@@ -17,6 +17,13 @@ import torch.optim as optim
 
 from rql_model import FlowODE, FlowVelocityActor, TwinCritic
 
+MAX_GRAD_NORM = 10.0  # same as q_lambda_agent.py. guards against the updates blowing up to NaN
+# generated actions are clamped to this box wherever the critic scores them (Q-target and Q-guidance).
+# nothing else bounds the flow output, so q_loss pushed it toward ever larger vectors the critic
+# overrates: the velocity grew ~100x per integration step (actions ~1e21, then NaN). one-hot
+# actions (0 / 1) sit inside the box, and outside it the gradient is 0
+ACTION_CLAMP = 1.0
+
 
 class ReplayBuffer:
     def __init__(self, state_dim, action_dim, capacity=100_000, device="cpu"):
@@ -108,7 +115,7 @@ class RQL:
 
         # 1. Critic Update via Flow Reversal
         with torch.no_grad():
-            next_actions = self.ode.sample_action(next_states, deterministic=False)
+            next_actions = self.ode.sample_action(next_states, deterministic=False).clamp(-ACTION_CLAMP, ACTION_CLAMP)
             t_one = torch.ones(self.batch_size, device=self.device)
             target_q1, target_q2 = self.target_critic(next_states, next_actions, t_one)
             target_q = torch.min(target_q1, target_q2)
@@ -122,6 +129,7 @@ class RQL:
 
         self.critic_optim.zero_grad()
         critic_loss.backward()
+        torch.nn.utils.clip_grad_norm_(self.critic.parameters(), MAX_GRAD_NORM)
         self.critic_optim.step()
 
         # 2. Flow Matching Actor Update + Q-Guidance
@@ -135,7 +143,7 @@ class RQL:
 
         # generate() keeps gradients so q_loss actually pushes the actor toward higher Q actions
         # (sample_action() is no_grad, which made q_loss do nothing before)
-        sampled_actions = self.ode.generate(states, deterministic=False)
+        sampled_actions = self.ode.generate(states, deterministic=False).clamp(-ACTION_CLAMP, ACTION_CLAMP)
         t_ones = torch.ones(self.batch_size, device=self.device)
         q1_actor, q2_actor = self.critic(states, sampled_actions, t_ones)
         q_loss = -torch.min(q1_actor, q2_actor).mean()
@@ -144,6 +152,7 @@ class RQL:
 
         self.actor_optim.zero_grad()
         total_actor_loss.backward()
+        torch.nn.utils.clip_grad_norm_(self.actor.parameters(), MAX_GRAD_NORM)
         self.actor_optim.step()
         self.critic_optim.zero_grad()  # q_loss also left gradients on the critic, clear them
 
@@ -184,6 +193,10 @@ class RQL:
                     act_vectors = self.ode.sample_action(s_tensor, deterministic=False).cpu().numpy()
                 if self.is_discrete:
                     env_actions = np.argmax(act_vectors, axis=-1)
+                    # store the one-hot of the action the env actually ran (like the warm-up above does).
+                    # storing the raw flow output let q_loss push the vectors up and the flow loss then
+                    # imitated them, so they grew without bound: argmax froze on one action, or NaN
+                    act_vectors = np.eye(self.action_dim, dtype=np.float32)[env_actions]
                 else:
                     env_actions = act_vectors
 
