@@ -1,0 +1,2 @@
+model,simba,seed,episodes,made exit,crashed,off road,spun out,missed exit,timed out,avg_reward,avg_seconds_to_exit
+rql,on,0,50,2.0,90.0,0.0,0.0,8.0,0.0,-10.759,32.0

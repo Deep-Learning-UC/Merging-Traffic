@@ -26,6 +26,13 @@ run's output goes to `results/logs/`, and the console only shows start / done li
 logs print a progress line every 5% with the speed (steps/h), the time left for that run, and the
 exit rate over the last 100 episodes.
 
+RQL is the slowest model at about 3 h per run so it saves a checkpoint to `trained/NAME.ckpt.pt`
+every 15,000 steps, which has the networks, optimizers, replay buffer, SimBa stats, random states
+and log counters. If the run dies just run the same command again and it picks up from the last
+checkpoint and keeps adding to the same training CSV. The checkpoint gets deleted once the model
+is saved. Set `RQL_CHECKPOINT_EVERY` to change how often it saves. The other models finish in one
+go so they don't checkpoint and start over if they die.
+
 ### Quick test run
 
 To check that everything works end to end before the real run, train tiny versions of all
@@ -80,8 +87,9 @@ differences:
   Same width as the original (256), 2 blocks.
 - Observations are normalized with a running mean and variance, clipped to +/-10.
   The stats update during training only. PPO, PPO+ and RQL get this from SB3's `VecNormalize`;
-  Q(lambda) does it itself, storing raw observations in replay and normalizing them with the
-  current stats when a batch is sampled.
+  Q(lambda) does it itself. Q(lambda) and RQL store raw observations in replay and normalize them
+  with the current stats when a batch is sampled, since normalizing before storing left old
+  transitions stuck on whatever stats they were stored with.
 - `predict()` / `act()` still take raw observations.
 - `save()` writes an extra `NAME_obs_norm.npz` next to the model, and `load()` reads it back.
   Keep the two files together.
@@ -121,10 +129,14 @@ Documented for the report rather than fixed, so every teammate runs the same cod
 - **RQL and PPO+ treat the 120 s timeout as a real episode end** (no bootstrapping on
   truncation). PPO and Q(lambda) handle it correctly. Timeouts are rare: 0-1.7% of training
   episodes in a partial 300k run, almost all of them RQL.
-- **RQL-SimBa and PPO+-SimBa store already-normalized observations in replay**, so old
-  transitions keep the normalization stats from when they were stored (RQL buffer 100k, PPO+
-  critic buffer 50k). Probably a small effect since the stats settle early. Q(lambda)-SimBa
-  normalizes at sample time instead.
+- **SimBa breaks RQL** as it only makes the exit 1.3% of the time compared to 48% without SimBa
+  and crashes in about 95% of eval episodes. RQL-SimBa first stored normalized observations in
+  replay. We fixed that and reran it and still got 1.3% so the replay normalization isn't the
+  cause. It's most likely the SimBa blocks not working well with RQL's flow-matching actor and
+  critic, which also take the action and flow time as inputs. We didn't look into it further.
+- **PPO+-SimBa stores already-normalized observations in replay** (critic buffer 50k) so old
+  transitions keep the stats from when they were stored. This wasn't fixed since PPO+ never makes
+  the exit with or without SimBa.
 - **RQL's critic is never trained at flow time t = 1.0** (`reverse_flow` rounds the sampled
   time down to 0.0-0.9) but is queried at t = 1.0 for the Q-target and the actor's guidance.
   Not yet tested whether this hurts.

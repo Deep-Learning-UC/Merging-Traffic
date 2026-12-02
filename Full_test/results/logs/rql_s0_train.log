@@ -1,0 +1,43 @@
+training rql_s0 for 300,000 steps
+[RQL] Initialized on device: cuda
+step 15,000 / 300,000 (5%), 100,862 steps/h, 0.15 h elapsed, ~2.83 h left, made exit 6% of last 100 episodes
+checkpoint at step 15,000 -> rql_s0.ckpt.pt
+step 30,000 / 300,000 (10%), 99,128 steps/h, 0.30 h elapsed, ~2.72 h left, made exit 0% of last 100 episodes
+checkpoint at step 30,000 -> rql_s0.ckpt.pt
+step 45,000 / 300,000 (15%), 98,719 steps/h, 0.46 h elapsed, ~2.58 h left, made exit 0% of last 100 episodes
+checkpoint at step 45,000 -> rql_s0.ckpt.pt
+step 60,000 / 300,000 (20%), 98,620 steps/h, 0.61 h elapsed, ~2.43 h left, made exit 13% of last 100 episodes
+checkpoint at step 60,000 -> rql_s0.ckpt.pt
+step 75,000 / 300,000 (25%), 98,073 steps/h, 0.76 h elapsed, ~2.29 h left, made exit 36% of last 100 episodes
+checkpoint at step 75,000 -> rql_s0.ckpt.pt
+step 90,000 / 300,000 (30%), 97,629 steps/h, 0.92 h elapsed, ~2.15 h left, made exit 31% of last 100 episodes
+checkpoint at step 90,000 -> rql_s0.ckpt.pt
+step 105,000 / 300,000 (35%), 97,326 steps/h, 1.08 h elapsed, ~2.00 h left, made exit 32% of last 100 episodes
+checkpoint at step 105,000 -> rql_s0.ckpt.pt
+step 120,000 / 300,000 (40%), 97,107 steps/h, 1.24 h elapsed, ~1.85 h left, made exit 32% of last 100 episodes
+checkpoint at step 120,000 -> rql_s0.ckpt.pt
+step 135,000 / 300,000 (45%), 96,997 steps/h, 1.39 h elapsed, ~1.70 h left, made exit 26% of last 100 episodes
+checkpoint at step 135,000 -> rql_s0.ckpt.pt
+step 150,000 / 300,000 (50%), 96,998 steps/h, 1.55 h elapsed, ~1.55 h left, made exit 33% of last 100 episodes
+checkpoint at step 150,000 -> rql_s0.ckpt.pt
+step 165,000 / 300,000 (55%), 96,968 steps/h, 1.70 h elapsed, ~1.39 h left, made exit 34% of last 100 episodes
+checkpoint at step 165,000 -> rql_s0.ckpt.pt
+step 180,000 / 300,000 (60%), 96,859 steps/h, 1.86 h elapsed, ~1.24 h left, made exit 36% of last 100 episodes
+checkpoint at step 180,000 -> rql_s0.ckpt.pt
+step 195,000 / 300,000 (65%), 96,826 steps/h, 2.01 h elapsed, ~1.08 h left, made exit 36% of last 100 episodes
+checkpoint at step 195,000 -> rql_s0.ckpt.pt
+step 210,000 / 300,000 (70%), 96,841 steps/h, 2.17 h elapsed, ~0.93 h left, made exit 41% of last 100 episodes
+checkpoint at step 210,000 -> rql_s0.ckpt.pt
+step 225,000 / 300,000 (75%), 96,835 steps/h, 2.32 h elapsed, ~0.77 h left, made exit 45% of last 100 episodes
+checkpoint at step 225,000 -> rql_s0.ckpt.pt
+step 240,000 / 300,000 (80%), 96,803 steps/h, 2.48 h elapsed, ~0.62 h left, made exit 36% of last 100 episodes
+checkpoint at step 240,000 -> rql_s0.ckpt.pt
+step 255,000 / 300,000 (85%), 96,808 steps/h, 2.63 h elapsed, ~0.46 h left, made exit 44% of last 100 episodes
+checkpoint at step 255,000 -> rql_s0.ckpt.pt
+step 270,000 / 300,000 (90%), 96,801 steps/h, 2.79 h elapsed, ~0.31 h left, made exit 41% of last 100 episodes
+checkpoint at step 270,000 -> rql_s0.ckpt.pt
+step 285,000 / 300,000 (95%), 96,828 steps/h, 2.94 h elapsed, ~0.15 h left, made exit 40% of last 100 episodes
+checkpoint at step 285,000 -> rql_s0.ckpt.pt
+step 300,000 / 300,000 (100%), 96,981 steps/h, 3.09 h elapsed, ~0.00 h left, made exit 41% of last 100 episodes
+checkpoint at step 300,000 -> rql_s0.ckpt.pt
+saved trained/rql_s0.zip
