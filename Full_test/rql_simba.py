@@ -6,6 +6,9 @@ RQL_SimBa: the RQL wrapper with SimBa networks. Use it exactly like RQL.
   - the replay buffer stores raw observations and normalizes them with the current stats when
     sampled. storing the env's normalized observations left old transitions on the stats from
     when they were stored, so updates mixed differently scaled states (same fix as q_lambda_simba)
+  - the actor's Q-guidance weight is 1.0 instead of 0.1. the bigger SimBa actor fits the replay
+    buffer so closely that 0.1 couldn't pull it toward better actions, so it kept copying its own
+    early random driving and never learned (about 1% exit vs 48% without SimBa)
   - predict() takes raw observations, save() / load() keep the normalization stats
 """
 import numpy as np
@@ -17,6 +20,8 @@ import rql_wrapper
 from rql_model import ExpandedMDPCritic, FlowVelocityActor, TwinCritic
 from rql_wrapper import RQL, ReplayBuffer
 from simba import CLIP, EPS, SimbaEncoder, load_stats, normalize, save_stats, swap
+
+Q_GUIDANCE_WEIGHT = 1.0  # rql_wrapper's default is 0.1
 
 
 class SimbaFlowActor(FlowVelocityActor):
@@ -79,6 +84,7 @@ class RQL_SimBa(RQL):
         self.obs_rms = self.env.obs_rms
         self.replay_buffer = RawObsReplayBuffer(self.env, self.state_dim, self.action_dim,
                                                 self.buffer_size, device=self.device)
+        self.q_guidance_weight = Q_GUIDANCE_WEIGHT
 
     def predict(self, observation, state=None, episode_start=None, deterministic=True):
         return super().predict(normalize(observation, self.obs_rms), state, episode_start, deterministic)

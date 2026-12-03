@@ -1,43 +1,43 @@
 training rql_simba_s0 for 300,000 steps
 [RQL_SimBa] Initialized on device: cuda
-step 15,000 / 300,000 (5%), 130,161 steps/h, 0.12 h elapsed, ~2.19 h left, made exit 1% of last 100 episodes
+step 15,000 / 300,000 (5%), 130,744 steps/h, 0.11 h elapsed, ~2.18 h left, made exit 2% of last 100 episodes
 checkpoint at step 15,000 -> rql_simba_s0.ckpt.pt
-step 30,000 / 300,000 (10%), 128,570 steps/h, 0.23 h elapsed, ~2.10 h left, made exit 0% of last 100 episodes
+step 30,000 / 300,000 (10%), 128,459 steps/h, 0.23 h elapsed, ~2.10 h left, made exit 4% of last 100 episodes
 checkpoint at step 30,000 -> rql_simba_s0.ckpt.pt
-step 45,000 / 300,000 (15%), 127,852 steps/h, 0.35 h elapsed, ~1.99 h left, made exit 1% of last 100 episodes
+step 45,000 / 300,000 (15%), 126,806 steps/h, 0.35 h elapsed, ~2.01 h left, made exit 7% of last 100 episodes
 checkpoint at step 45,000 -> rql_simba_s0.ckpt.pt
-step 60,000 / 300,000 (20%), 126,980 steps/h, 0.47 h elapsed, ~1.89 h left, made exit 1% of last 100 episodes
+step 60,000 / 300,000 (20%), 125,812 steps/h, 0.48 h elapsed, ~1.91 h left, made exit 18% of last 100 episodes
 checkpoint at step 60,000 -> rql_simba_s0.ckpt.pt
-step 75,000 / 300,000 (25%), 126,711 steps/h, 0.59 h elapsed, ~1.78 h left, made exit 4% of last 100 episodes
+step 75,000 / 300,000 (25%), 125,260 steps/h, 0.60 h elapsed, ~1.80 h left, made exit 21% of last 100 episodes
 checkpoint at step 75,000 -> rql_simba_s0.ckpt.pt
-step 90,000 / 300,000 (30%), 126,581 steps/h, 0.71 h elapsed, ~1.66 h left, made exit 1% of last 100 episodes
+step 90,000 / 300,000 (30%), 125,076 steps/h, 0.72 h elapsed, ~1.68 h left, made exit 18% of last 100 episodes
 checkpoint at step 90,000 -> rql_simba_s0.ckpt.pt
-step 105,000 / 300,000 (35%), 126,504 steps/h, 0.83 h elapsed, ~1.54 h left, made exit 1% of last 100 episodes
+step 105,000 / 300,000 (35%), 124,864 steps/h, 0.84 h elapsed, ~1.56 h left, made exit 22% of last 100 episodes
 checkpoint at step 105,000 -> rql_simba_s0.ckpt.pt
-step 120,000 / 300,000 (40%), 126,518 steps/h, 0.95 h elapsed, ~1.42 h left, made exit 3% of last 100 episodes
+step 120,000 / 300,000 (40%), 124,762 steps/h, 0.96 h elapsed, ~1.44 h left, made exit 23% of last 100 episodes
 checkpoint at step 120,000 -> rql_simba_s0.ckpt.pt
-step 135,000 / 300,000 (45%), 126,532 steps/h, 1.07 h elapsed, ~1.30 h left, made exit 0% of last 100 episodes
+step 135,000 / 300,000 (45%), 124,722 steps/h, 1.08 h elapsed, ~1.32 h left, made exit 12% of last 100 episodes
 checkpoint at step 135,000 -> rql_simba_s0.ckpt.pt
-step 150,000 / 300,000 (50%), 126,428 steps/h, 1.19 h elapsed, ~1.19 h left, made exit 0% of last 100 episodes
+step 150,000 / 300,000 (50%), 124,662 steps/h, 1.20 h elapsed, ~1.20 h left, made exit 22% of last 100 episodes
 checkpoint at step 150,000 -> rql_simba_s0.ckpt.pt
-step 165,000 / 300,000 (55%), 126,394 steps/h, 1.31 h elapsed, ~1.07 h left, made exit 2% of last 100 episodes
+step 165,000 / 300,000 (55%), 124,575 steps/h, 1.32 h elapsed, ~1.08 h left, made exit 22% of last 100 episodes
 checkpoint at step 165,000 -> rql_simba_s0.ckpt.pt
-step 180,000 / 300,000 (60%), 126,306 steps/h, 1.43 h elapsed, ~0.95 h left, made exit 0% of last 100 episodes
+step 180,000 / 300,000 (60%), 124,563 steps/h, 1.45 h elapsed, ~0.96 h left, made exit 24% of last 100 episodes
 checkpoint at step 180,000 -> rql_simba_s0.ckpt.pt
-step 195,000 / 300,000 (65%), 126,204 steps/h, 1.55 h elapsed, ~0.83 h left, made exit 0% of last 100 episodes
+step 195,000 / 300,000 (65%), 124,574 steps/h, 1.57 h elapsed, ~0.84 h left, made exit 24% of last 100 episodes
 checkpoint at step 195,000 -> rql_simba_s0.ckpt.pt
-step 210,000 / 300,000 (70%), 126,215 steps/h, 1.66 h elapsed, ~0.71 h left, made exit 1% of last 100 episodes
+step 210,000 / 300,000 (70%), 124,506 steps/h, 1.69 h elapsed, ~0.72 h left, made exit 29% of last 100 episodes
 checkpoint at step 210,000 -> rql_simba_s0.ckpt.pt
-step 225,000 / 300,000 (75%), 126,221 steps/h, 1.78 h elapsed, ~0.59 h left, made exit 0% of last 100 episodes
+step 225,000 / 300,000 (75%), 124,500 steps/h, 1.81 h elapsed, ~0.60 h left, made exit 32% of last 100 episodes
 checkpoint at step 225,000 -> rql_simba_s0.ckpt.pt
-step 240,000 / 300,000 (80%), 126,162 steps/h, 1.90 h elapsed, ~0.48 h left, made exit 2% of last 100 episodes
+step 240,000 / 300,000 (80%), 124,452 steps/h, 1.93 h elapsed, ~0.48 h left, made exit 32% of last 100 episodes
 checkpoint at step 240,000 -> rql_simba_s0.ckpt.pt
-step 255,000 / 300,000 (85%), 126,175 steps/h, 2.02 h elapsed, ~0.36 h left, made exit 1% of last 100 episodes
+step 255,000 / 300,000 (85%), 124,408 steps/h, 2.05 h elapsed, ~0.36 h left, made exit 42% of last 100 episodes
 checkpoint at step 255,000 -> rql_simba_s0.ckpt.pt
-step 270,000 / 300,000 (90%), 126,159 steps/h, 2.14 h elapsed, ~0.24 h left, made exit 1% of last 100 episodes
+step 270,000 / 300,000 (90%), 124,410 steps/h, 2.17 h elapsed, ~0.24 h left, made exit 31% of last 100 episodes
 checkpoint at step 270,000 -> rql_simba_s0.ckpt.pt
-step 285,000 / 300,000 (95%), 126,094 steps/h, 2.26 h elapsed, ~0.12 h left, made exit 1% of last 100 episodes
+step 285,000 / 300,000 (95%), 124,433 steps/h, 2.29 h elapsed, ~0.12 h left, made exit 36% of last 100 episodes
 checkpoint at step 285,000 -> rql_simba_s0.ckpt.pt
-step 300,000 / 300,000 (100%), 126,115 steps/h, 2.38 h elapsed, ~0.00 h left, made exit 1% of last 100 episodes
+step 300,000 / 300,000 (100%), 124,394 steps/h, 2.41 h elapsed, ~0.00 h left, made exit 34% of last 100 episodes
 checkpoint at step 300,000 -> rql_simba_s0.ckpt.pt
 saved trained/rql_simba_s0.zip

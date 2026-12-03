@@ -86,6 +86,7 @@ class RQL:
         self.learning_starts = settings.get("learning_starts", 1_000)
         self.tau = settings.get("tau", 0.005)
         self.hidden_dims = settings.get("hidden_dims", 256)
+        self.q_guidance_weight = settings.get("q_guidance_weight", 0.1)  # weight of q_loss in the actor loss
 
         # Networks
         self.actor = FlowVelocityActor(self.state_dim, self.action_dim, self.hidden_dims).to(self.device)
@@ -148,7 +149,7 @@ class RQL:
         q1_actor, q2_actor = self.critic(states, sampled_actions, t_ones)
         q_loss = -torch.min(q1_actor, q2_actor).mean()
 
-        total_actor_loss = flow_loss + 0.1 * q_loss
+        total_actor_loss = flow_loss + self.q_guidance_weight * q_loss
 
         self.actor_optim.zero_grad()
         total_actor_loss.backward()

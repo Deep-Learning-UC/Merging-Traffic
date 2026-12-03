@@ -91,6 +91,7 @@ differences:
   with the current stats when a batch is sampled, since normalizing before storing left old
   transitions stuck on whatever stats they were stored with.
 - `predict()` / `act()` still take raw observations.
+- RQL-SimBa's actor uses a Q-guidance weight of 1.0 instead of 0.1 (see Known issues).
 - `save()` writes an extra `NAME_obs_norm.npz` next to the model, and `load()` reads it back.
   Keep the two files together.
 
@@ -129,11 +130,16 @@ Documented for the report rather than fixed, so every teammate runs the same cod
 - **RQL and PPO+ treat the 120 s timeout as a real episode end** (no bootstrapping on
   truncation). PPO and Q(lambda) handle it correctly. Timeouts are rare: 0-1.7% of training
   episodes in a partial 300k run, almost all of them RQL.
-- **SimBa breaks RQL** as it only makes the exit 1.3% of the time compared to 48% without SimBa
-  and crashes in about 95% of eval episodes. RQL-SimBa first stored normalized observations in
-  replay. We fixed that and reran it and still got 1.3% so the replay normalization isn't the
-  cause. It's most likely the SimBa blocks not working well with RQL's flow-matching actor and
-  critic, which also take the action and flow time as inputs. We didn't look into it further.
+- **SimBa made RQL much worse at first** as it only made the exit 1.3% of the time compared to 48%
+  without SimBa and crashed in about 95% of eval episodes. Fixing the replay normalization didn't
+  change that, and short 60k step tests showed the normalization was fine and the SimBa networks
+  were the problem. RQL's actor loss is copying the replay buffer plus 0.1 x the critic's push
+  toward better actions. The bigger SimBa actor copies the buffer so closely that 0.1 couldn't
+  move it, so it kept copying its own early random driving. The critic then learned that the
+  action barely matters since every episode crashed soon anyway, which left the actor with nothing
+  to follow. `RQL_SimBa` now uses a weight of 1.0 (`Q_GUIDANCE_WEIGHT` in `rql_simba.py`, plain RQL
+  keeps 0.1). With that 2 of 3 seeds learned (28% and 32% exit) but seed 2 still got stuck
+  speeding into traffic and crashed 98% of the time, so the IQM is 20% compared to 48%.
 - **PPO+-SimBa stores already-normalized observations in replay** (critic buffer 50k) so old
   transitions keep the stats from when they were stored. This wasn't fixed since PPO+ never makes
   the exit with or without SimBa.
