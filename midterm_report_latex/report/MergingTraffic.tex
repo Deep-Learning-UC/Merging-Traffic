@@ -57,6 +57,27 @@ schubejb@mail.uc.edu}
 \maketitle
 
 
+
+\section{Abstract}
+Highway merging requires sequential decisions under dynamic traffic conditions. 
+This project investigates whether deep reinforcement learning (DRL) policies can enter a highway, 
+navigate traffic, and reach an exit without collisions. We review five recent approaches—PPO+, 
+ExO-PPO, Off-policy Distributional Q($\lambda$) (DQL), Reversal Q-Learning (RQL), and SimBa—and describe a 
+benchmark based on the highway-env/Gymnasium ecosystem. In the preliminary experiment documented by the team, 
+DQL (with and without SimBa) reached the exit over 75\% of the time, RQL reached the exit 
+about 50\% of the time with SimBa and 25\% of the time without SimBa, and PPO made the exit about 25\% of 
+the time with and without SimBa. PPO+ was not able to make the exit, and not enough time was allotted to 
+implement and test ExO-PPO. Because only three training seed was used per learned model, these findings 
+are exploratory, not statistically conclusive. We discuss how a reproducible multi-seed evaluation could test 
+the reviewed methods on collision avoidance and exit completion.
+
+
+\textit{Keywords—deep reinforcement learning; autonomous driving; highway merging; policy optimization; benchmarking.}
+
+
+
+
+
 \section{Background}
 Our project seeks to identify a Deep Reinforcement Learning (DRL) model that is best suited to 
 equip a car to merge onto and off of a highway. We were seeking to explore a topic in the realm of 
@@ -167,6 +188,88 @@ confidence intervals \cite{b13} instead of a single average. We would focus on c
 since reward alone can favor a model just because of how we weighted it. We still need to pick one action space for
 the whole benchmark, because our tests use discrete actions while many recent models were built for continuous control.
 
+\section{Method}
+
+\subsection{Simulation Environment and Observations}
+
+The project uses Python, and the Gymnasium, and highway-env python packages \cite{b14}. The environment was inspired by highway-env's merge-v0 environment where the model merges onto a busy highway, 
+drives some amount, and attempts to succesfully take an exit located near the end of the stretch. The model was given 250-500m (randomly selected per run) to take a left or right exit, with 3 lanes on the highway excluding the ramps. 
+
+As for rewards, the most punishing actions that the model could take are crashing, spinning out, and going off road (all with rewards of -12).
+Smaller punishments were given to actions that included missing the action, being the cause of a crash, speeding or going too slow, and changing lanes.
+The largest positive reward came from making the exit at a reward of +8. Smaller positive rewards were given for making progress towards the exit and maintaining a speed within 18 and 35 m/s 
+
+Observations, used to determine what action to make, consisted of the prescense, horizontal and vertical positions, and horizontal and vertical velocities of the model's car and 7 nearest cars, as well as the exit side, displacement, and current lane. 
+
+Actions that the model could take depended on if it was the model outputted in a discrete action space (e.g. DQL, RQL) or in a continuous action space (e.g. PPO+). Discrete actions consisted of switching to the left lane or right lane, idling, or going faster or slower in incrments of 5 m/s (in a range of [0, 35]). Continuous action spaces only had continuous values for the acceleration and steering. 
+
+\subsection{Agent Models and Network Architecture}
+
+The models we tested included PPO+, RQL, DQL, and PPO, with a version with each model having the SimBa modifier attached to it. For these models, we started with configurations provided in each of their respective papers. In the end, for PPO we used a learning rate of 3e-4 and batch size 64; PPO+ a learning rate of 3e-4 and clip of 0.25; RQL a learning rate of 3e-4 and batch size 256;  DQL a learning rate of 1e-4, $\lambda$ of 0.4, and 51 atoms; SimBa with 2 residual blocks; and all with a $\gamma$ of 0.99 and hidden width of 256. 
+
+\subsection{Training Protocol and Reproducibility}
+
+We trained each model both with and without SimBa for 3 seeds. 300,000 environment steps were simulated per run, and 50 roads were held out to be used for testing and evaluation
+
+
+\subsection{Evaluation Metrics}
+
+Exit success rate is the proportion of evaluation episodes in which the ego vehicle reaches its designated exit. Collision rate is the fraction ending in a collision. Miss rate is the fraction ending in missing the exit. Mean episode return sums the step rewards and reflects the configured reward function. Time-to-exit and mean speed can capture efficiency, but these metrics were observed with the previous metrics to identify if models achieved favorable speed score merely by driving fast and missing its exit, which is not a desired outcome. 
+
+\section{Results}
+
+\begin{table}[htbp]
+  \centering
+  \caption{Model Outcome Percentages and TTE}
+  \label{tab:accuracy}
+  \begin{tabular}{l r r r r}
+    Model & Made Exit & Crashed & Missed Exit & Avg TTE \\
+    \hline
+    DQL & \textbf{78\%} & 22\%  & \textbf{0\%} & 32.4s\\
+    DQL-SimBa & 77\% & \textbf{21\%} & 2\% & 31.5s\\
+    RQL & 48\% & 23\% & 29\% & 32.4s\\
+    RQL-SimBa & 20\% & 59\% & 21\% & \textbf{29.6s}\\
+    PPO & 23\% & 50\% & 27\% & 33.5s\\
+    PPO-SimBa & 24\% & 51\% & 25\% & 32.3s\\
+    PPO+ & 0\% & 32\% & 68\% & NA\\
+    PPO+-SimBa & 0\% & 35\% & 65\% & NA\\
+  \end{tabular}
+\end{table}
+\textit{Table I. Preliminary highway merging benchmark reported in the project research. Percentages are rounded. TTE = Time to Exit}
+
+DQL outperformed the other models by far with over 75\% exit success rate both with and without SimBa. RQL was the next closest at 48\% without SimBa. DQL with SimBA had a slightly lower crash rate than DQL without SimBa (21\% vs 22\%), but DQL without SimBa had a slightly higher exit success rate and lower miss exit rate. Most models had a similar Time to Exit (TTE) at slightly above 30s, but the fastest model on average was RQL with SimBa with a TTE of 29.6s. PPO+ was unable to succesfully merge off of the highway, and it's theorized that this is because it was the only model to use a pure continuous action space, requiring the model to properly steer and accelerate in order to exit off the highway. Thus, it gravitated towards missing the exit (which was significantly easier, though not as beneficial), and it explains it's relatively low crash rate but very high miss exit rate. PPO is also a model that outputs actions in a continuous space, but was configured with highway-envs DiscreteMetaAction space which is compatible with both discrete and continuous action spaces and resolves all to a discrete action space, which explains how it might've done much better. Our team did not allocate enough time to implement and test ExO-PPO, unfortunately. 
+
+\section{Discussion}
+
+
+In short, the best performing model was DQL without SimBa for the highest proportion of runs with successful exits and lowest proportion of runs with missed exits (and second lowest proportion of runs crashing). PPO+, unfortunately, was the least performing model, but it likely could be attributed to it's being implemented with a pure continuous action space as opposed to a hybrid action space such as highway-env's DiscreteMetaActions. 
+
+TODO WHY DO WE THINK EACH OF THE MODELS PERFORMED HOW THEY DID 
+
+Several factors could contribute: sparse or delayed rewards for reaching the exit, penalties that do not adequately prioritize safety, short or limited training, and traffic distributions that make merging or left-exit positioning difficult. These are plausible explanations rather than proven causes. It should be noted we trained on only 3 seeds and evaluated on only 50 held-out roads, which contributes to some data uncertainty.
+
+For next steps, we concluded that data uncertainty could be substantially reduced with additional seeds while training (such as 5), and potentially more environment steps to be trained on (from 300,000 to 500,000 or potentially 1,000,000). We would also like to explore other state-of-the-art models, such as ExO-PPO and compare their performance, as well as using existing benchmarks such as those that were used in their respective papers. Additional conclusive results could be attained with additional environment configurations (varying traffic densities or road configurations), more complex and realistic merging scenarios, and different driving conditions (e.g. weather). 
+
+\section {Team Contribution}
+
+\begin{table}[htbp]
+  \centering
+  \caption{Scored out of 10}
+  \label{tab:contribution}
+  \begin{tabular}{l r r r r r}
+    Member & Meetings & Related Study & Report & Code & Training \\
+    \hline
+    Connor Slutsky & 10 & 9 & 8 & 10 & 8\\
+    Eli Fouts & 9 & 10 & 9 & 8 & 9\\
+    Aarohi Shah & 10 & 10 & 9 & 8 & 8\\
+    Abhishek Rautela & 9 & 8 & 10 & 9 & 9\\
+    Jace Schubert & 8 & 9 & 9 & 9 & 10\\
+  \end{tabular}
+\end{table}
+
+\textit{Table 2: Team Contribution comparison. Everyone in the teammate contributed equally, thus all scores add up to 45 out of a possible score of 50.}
+
+
 \begin{thebibliography}{00}
 \bibitem{b1} M. Kallel, J. Holgado-Alvarez, S. Tosatto, and C. D'Eramo, ``PPO+: Enhancing proximal policy optimization,'' Reinforcement Learning Journal, 2026. [Online]. Available: \url{https://rlj.cs.umass.edu/2026/papers/Paper8.pdf}
 \bibitem{b2} J. Schulman, F. Wolski, P. Dhariwal, A. Radford, and O. Klimov, ``Proximal Policy Optimization Algorithms,'' Aug. 2017, arXiv:1707.06347. [Online]. Available: \url{https://arxiv.org/pdf/1707.06347}
@@ -181,5 +284,6 @@ the whole benchmark, because our tests use discrete actions while many recent mo
 \bibitem{b11} A. Oberai, S. Park, S. Levine, ``Reversal Q-Learning,'' University of California, Berkeley, June 2026, arXiv:2606.17551. [Online]. Available: \url{https://arxiv.org/pdf/2606.17551}
 \bibitem{b12} H. Lee, et al. ``SIMBA: SIMPLICITY BIAS FOR SCALING UP PARAMETERS IN DEEP REINFORCEMENT LEARNING,'' ICLR, 2025, arXiv:2410.09754. [Online]. Available: \url{https://arxiv.org/pdf/2410.09754}
 \bibitem{b13} R. Agarwal, M. Schwarzer, P. S. Castro, A. Courville, and M. G. Bellemare, ``Deep Reinforcement Learning at the Edge of the Statistical Precipice,'' 35th Conference on Neural Information Processing Systems, 2021, arXiv:2108.13264. [Online]. Available: \url{https://arxiv.org/pdf/2108.13264}
+\bibitem{b14} Farama Foundation,``highway-env: An Environment for Autonomous Driving Decision-Making,'' [Online]. Available: \url{https://highway-env.farama.org/}
 \end{thebibliography}
 \end{document}
