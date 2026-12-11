@@ -1,5 +1,5 @@
 # Fdb version 4
-["pdflatex"] 1796777103.84799 "c:/Users/conno/Merging-Traffic/midterm_report_latex/report/MergingTraffic.tex" "MergingTraffic.pdf" "MergingTraffic" 1796777104.41688 0
+["pdflatex"] 1797031385.38361 "c:/Users/conno/Merging-Traffic/midterm_report_latex/report/MergingTraffic.tex" "MergingTraffic.pdf" "MergingTraffic" 1797031386.00321 0
   "C:/Users/conno/AppData/Local/MiKTeX/fonts/map/pdftex/pdftex.map" 1793638675.2093 82507 a9eef8696c92627b87e9975edea03b2a ""
   "C:/Users/conno/AppData/Local/MiKTeX/miktex/data/le/pdftex/pdflatex.fmt" 1793491716.28928 13333488 7a6ed82daed12eb6644c423231463db7 ""
   "C:/Users/conno/AppData/Local/Programs/MiKTeX/fonts/enc/dvips/base/8r.enc" 1458473887 4993 1194fb36dfcb11d9ae9802f2b00b60a3 ""
@@ -66,8 +66,9 @@
   "C:/Users/conno/AppData/Local/Programs/MiKTeX/tex/latex/url/url.sty" 1388490452 12796 8edb7d69a20b857904dd0ea757c14ec9 ""
   "C:/Users/conno/AppData/Local/Programs/MiKTeX/tex/latex/xcolor/xcolor.sty" 1729265222 55384 b454dec21c2d9f45ec0b793f0995b992 ""
   "C:/Users/conno/AppData/Local/Programs/MiKTeX/tex/latex/xurl/xurl.sty" 1641733940 4675 e4b8c405820368c2dfb03526e16d725a ""
-  "MergingTraffic.aux" 1796777104.29975 3249 80d9b506a4c120618b0f038f0d669735 "pdflatex"
-  "c:/Users/conno/Merging-Traffic/midterm_report_latex/report/MergingTraffic.tex" 1796777103.61593 26970 d00225e344491c6472b45bc1e6526fb8 ""
+  "MergingTraffic.aux" 1797031385.87527 3579 1b54da3a0347a8e814e62a2bc70ea707 "pdflatex"
+  "c:/Users/conno/Merging-Traffic/midterm_report_latex/report/MergingTraffic.tex" 1797031384.81478 28557 6d5d52fafb09075c3e9baf1ee63c7d60 ""
+  "seed_results.pdf" 1797030907.32216 14639 3e8480c11d59db899e3a6ca9090f761e ""
   (generated)
   "MergingTraffic.aux"
   "MergingTraffic.log"
